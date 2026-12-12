@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ángeles y Demonios · Sitio oficial</title>
+<link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Ma+Shan+Zheng&family=Zhi+Mang+Xing&family=Cinzel:wght@700;900&family=Noto+Serif+SC:wght@600;900&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}a{color:inherit;text-decoration:none}ul{list-style:none}
+body{background:#0a0507;color:#f2e6d8;font:14px "Noto Sans",sans-serif;overflow-x:hidden}
+/* ===== nav (igual estructura: logo + 6 entradas + icono música) ===== */
+.nav{position:fixed;top:0;left:0;right:0;height:70px;z-index:50;background:linear-gradient(rgba(25,6,10,.95),rgba(25,6,10,.75));border-bottom:1px solid rgba(220,160,90,.25);display:flex;justify-content:center;align-items:center}
+.nav .in{width:1200px;display:flex;align-items:center}
+.logo{display:flex;flex-direction:column;align-items:center;margin-right:30px;line-height:1}
+.logo b{font:400 34px "Ma Shan Zheng",serif;background:linear-gradient(#fff3c4,#e6b04a 55%,#b0201e);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #300)}
+.logo small{font:700 10px Cinzel,serif;letter-spacing:.3em;color:#e6c069}
+.nav ul{display:flex}
+.nav li{position:relative}
+.nav li+li:before{content:"";position:absolute;left:0;top:22px;height:26px;border-left:1px dashed rgba(230,192,105,.35)}
+.nav li a{display:block;padding:0 26px;line-height:70px;font:600 16px "Noto Serif SC",serif;color:#f2e6d8;letter-spacing:.05em;transition:.2s}
+.nav li a:hover{color:#ffd884;text-shadow:0 0 12px rgba(255,180,80,.6)}
+.music{margin-left:auto;width:42px;height:42px;border-radius:50%;background:radial-gradient(#ffe39a,#c7861f);display:grid;place-items:center;color:#4a0d0d;font-size:20px;cursor:pointer;box-shadow:0 0 14px rgba(255,200,90,.5);animation:spin 6s linear infinite}
+.music.off{animation:none;filter:grayscale(1)}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* ===== hero ===== */
+.hero{position:relative;height:100vh;min-height:760px;overflow:hidden}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .poster{background:url(img/portada.jpg) center/cover}
+.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 35%,rgba(10,2,4,.75) 100%),linear-gradient(transparent 60%,#0a0507 98%),linear-gradient(rgba(120,0,20,.25),rgba(60,0,40,.15));pointer-events:none}
+.embers{position:absolute;inset:0;z-index:2;pointer-events:none}
+/* caligrafía grande a los lados */
+.brush{position:absolute;z-index:3;font:400 150px/1 "Kaushan Script",cursive;color:#fff;text-shadow:0 0 30px rgba(255,60,60,.55),6px 6px 0 rgba(120,0,0,.6);letter-spacing:-.01em;opacity:0;animation:inb 1.4s .3s forwards}
+.brush.l{left:4%;top:20%;transform:rotate(-8deg)}
+.brush.r{right:11%;top:52%;transform:rotate(5deg);animation-delay:.7s;color:#ffe9e9}
+.brush small{position:absolute;left:50%;bottom:-46px;transform:translateX(-50%);white-space:nowrap;writing-mode:horizontal-tb;font:900 22px Cinzel,serif;letter-spacing:.3em;color:#e6c069;text-shadow:0 2px 6px #000;margin-top:10px;text-align:center}
+@keyframes inb{from{opacity:0;filter:blur(12px);scale:1.15}to{opacity:1;filter:none;scale:1}}
+.vert{position:absolute;z-index:3;left:43%;top:30%;writing-mode:vertical-rl;font:600 16px "Noto Serif SC";letter-spacing:.3em;color:#f6e3c7;text-shadow:0 2px 6px #000}
+.vert b{display:block;margin-top:12px;padding:8px 2px;background:linear-gradient(#b0201e,#5a0b0b);color:#ffd884;border:1px solid #e6b04a;font-size:22px}
+/* franja dorada */
+.ribbon{position:absolute;z-index:4;left:50%;bottom:220px;transform:translateX(-50%);white-space:nowrap;padding:12px 90px;font:900 30px "Noto Serif SC",serif;color:#ffe6a8;letter-spacing:.06em;text-shadow:0 2px 0 #4a0000,0 0 18px rgba(255,170,60,.6);
+background:linear-gradient(90deg,transparent,rgba(110,8,8,.95) 15%,rgba(150,15,15,.95) 50%,rgba(110,8,8,.95) 85%,transparent);border-top:1px solid #e6b04a;border-bottom:1px solid #e6b04a}
+.ribbon:before,.ribbon:after{content:"◈";position:absolute;top:50%;transform:translateY(-50%);color:#e6b04a;font-size:22px}
+.ribbon:before{left:40px}.ribbon:after{right:40px}
+.ribbon em{font:900 italic 38px Cinzel,serif;color:#fff;font-style:italic}
+/* botonera inferior */
+.btns{position:absolute;z-index:5;left:50%;bottom:70px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:14px 26px;background:linear-gradient(90deg,transparent,rgba(40,4,6,.85) 10%,rgba(40,4,6,.85) 90%,transparent)}
+.vb{width:44px;height:104px;border-radius:22px;background:linear-gradient(#a3141a,#4a0606);border:2px solid #e6b04a;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font:900 15px "Noto Serif SC";color:#fff1c8;letter-spacing:.08em;box-shadow:inset 0 0 10px rgba(0,0,0,.6)}
+.vb:hover{filter:brightness(1.25)}
+.bb{width:180px;height:94px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#7a0b0e,#2c0405 60%,#7a0b0e);border:2px solid #e6b04a;outline:1px solid #6a3a10;outline-offset:3px;box-shadow:0 0 22px rgba(255,90,40,.35),inset 0 0 22px rgba(255,120,40,.25);transition:.2s}
+.bb b{font:900 25px "Noto Serif SC";color:#fff3d0;letter-spacing:.1em;text-shadow:0 2px 0 #300,0 0 10px rgba(255,170,80,.7)}
+.bb small{font:700 9px Cinzel;letter-spacing:.12em;color:#e6c069}
+.bb:hover{transform:translateY(-3px);box-shadow:0 0 34px rgba(255,120,40,.65),inset 0 0 22px rgba(255,120,40,.35)}
+.chest{position:relative;width:170px;height:120px;display:flex;align-items:flex-end;justify-content:center}
+.chest img{position:absolute;bottom:22px;width:132px;filter:drop-shadow(0 0 18px rgba(255,190,60,.8));animation:bob 2.4s ease-in-out infinite}
+.chest b{position:relative;font:400 38px "Ma Shan Zheng";color:#fff;text-shadow:0 0 8px #ff8a00,0 2px 0 #600}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.down{position:absolute;z-index:5;left:50%;bottom:14px;transform:translateX(-50%);color:#e6b04a;font-size:30px;animation:bob 1.6s infinite}
+/* panel comunidad derecho */
+.side{position:fixed;right:24px;top:50%;transform:translateY(-35%);z-index:40;width:178px;padding:56px 14px 22px;background:linear-gradient(#5a0b10,#2a0306);border:2px solid #e6b04a;clip-path:polygon(50% 0,100% 9%,100% 91%,50% 100%,0 91%,0 9%);transition:.3s}
+.side h4{position:absolute;top:22px;left:0;right:0;text-align:center;font:400 26px "Ma Shan Zheng";color:#ffe6a8}
+.side a{display:flex;align-items:center;gap:8px;margin:7px 0;padding:6px 10px;background:linear-gradient(90deg,#8a1218,#5a0a0e);border:1px solid #c58a3a;font:600 14px "Noto Serif SC";color:#fff1c8}
+.side a:hover{background:#b0201e}
+.side a i{font-style:normal;width:22px;text-align:center}
+.side.min{transform:translate(150px,-35%)}
+.side .t{display:block;text-align:center;color:#e6c069;font-size:12px;cursor:pointer;margin-top:6px}
+/* ===== segunda pantalla: noticias + escuelas ===== */
+.sec{position:relative;padding:90px 0;background:#0a0507 url(img/fondo-sec.png) center top/cover no-repeat}
+.sec:before{content:"";position:absolute;inset:0;background:linear-gradient(#0a0507,rgba(10,5,7,.75) 20%,rgba(10,5,7,.85) 80%,#0a0507)}
+.wrap{position:relative;width:1200px;margin:0 auto}
+.head{text-align:center;margin-bottom:40px}
+.head b{display:block;font:400 54px "Ma Shan Zheng";color:#ffe6a8;text-shadow:0 0 18px rgba(255,120,40,.5)}
+.head small{font:700 13px Cinzel;letter-spacing:.5em;color:#a8843a}
+.newsrow{display:grid;grid-template-columns:640px 1fr;gap:26px}
+.slide{height:340px;border:2px solid #6a3a10;outline:1px solid #e6b04a;outline-offset:-8px;background:url(img/portada.jpg) center/cover;position:relative}
+.slide span{position:absolute;left:0;right:0;bottom:0;padding:16px 20px;background:linear-gradient(transparent,rgba(0,0,0,.85));font:700 20px "Noto Serif SC"}
+.news{background:rgba(30,8,10,.8);border:1px solid #6a3a10;padding:18px 22px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid #6a3a10;margin-bottom:10px}
+.tabs a{padding:8px 18px;font:700 15px "Noto Serif SC";color:#b8a48a}.tabs a.on{color:#ffd884;border-bottom:2px solid #e6b04a}
+.news li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed rgba(230,192,105,.18)}
+.news li a:hover{color:#ffd884}.news .time{color:#8e7b60}
+.news li em{font-style:normal;color:#e04a4a;margin-right:6px}
+.schools{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:70px}
+.sch{height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(160deg,#3a0a0e,#160406);border:1px solid #6a3a10;transition:.25s;cursor:pointer}
+.sch b{font:400 40px "Ma Shan Zheng";color:#ffe6a8}.sch small{color:#b8a48a;font-size:12px;letter-spacing:.1em}
+.sch:hover{border-color:#e6b04a;transform:translateY(-4px);box-shadow:0 0 22px rgba(255,120,40,.35)}
+.data{display:flex;gap:16px;margin-top:70px}
+.data a{flex:1;padding:26px;text-align:center;background:linear-gradient(135deg,#5a0b10,#200306);border:1px solid #e6b04a;font:900 22px "Noto Serif SC";color:#ffe6a8}
+.data a small{display:block;font:600 12px "Noto Sans";color:#d8c4a8;margin-top:6px}
+.data a:hover{filter:brightness(1.25)}
+/* ===== cine ===== */
+.cine{position:relative;padding:90px 0 100px;background:radial-gradient(ellipse at 50% 30%,#2a0508,#070203 70%)}
+.cine .wrap{width:1200px}
+.theater{position:relative;padding:22px;background:linear-gradient(90deg,#3d0408,#7a0b10 6%,#2a0306 9%,#2a0306 91%,#7a0b10 94%,#3d0408);border:2px solid #e6b04a;box-shadow:0 0 60px rgba(255,60,40,.25),0 30px 60px #000}
+.screen{position:relative;aspect-ratio:2.35/1;background:#000;overflow:hidden;border:1px solid #6a3a10}
+.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.screen .ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(transparent 40%,rgba(0,0,0,.8)),rgba(0,0,0,.35);cursor:pointer;transition:.4s}
+.screen.playing .ov{opacity:0;pointer-events:none}
+.ov .pl{width:96px;height:96px;border-radius:50%;border:3px solid #e6b04a;display:grid;place-items:center;font-size:38px;color:#ffe6a8;background:rgba(90,10,14,.6);box-shadow:0 0 30px rgba(255,120,40,.6);transition:.2s}
+.ov:hover .pl{transform:scale(1.1)}
+.ov h3{margin-top:22px;font:400 64px "Kaushan Script";color:#fff;text-shadow:0 0 24px rgba(255,60,60,.6),4px 4px 0 rgba(120,0,0,.6)}
+.ov p{font:600 15px "Noto Serif SC";color:#e6c069;letter-spacing:.3em;text-transform:uppercase}
+.tag{position:absolute;top:16px;left:18px;font:700 11px Cinzel;letter-spacing:.3em;color:#e6c069;background:rgba(0,0,0,.55);padding:5px 12px;border:1px solid #6a3a10;z-index:2}
+.cart{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:30px}
+.film{cursor:pointer;background:#140405;border:1px solid #4a1a10;transition:.25s}
+.film .im{aspect-ratio:16/9;background-size:cover;background-position:center;position:relative}
+.film .im:after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;color:#ffe6a8;font-size:30px;background:rgba(0,0,0,.35);opacity:0;transition:.2s}
+.film:hover .im:after{opacity:1}
+.film b{display:block;padding:10px 12px 2px;font:400 24px "Kaushan Script";color:#ffe6a8}
+.film small{display:block;padding:0 12px 12px;color:#9a8a74;font-size:12px}
+.film.on,.film:hover{border-color:#e6b04a;box-shadow:0 0 22px rgba(255,120,40,.35);transform:translateY(-3px)}
+footer{background:#050203;border-top:1px solid #3a1a10;text-align:center;padding:26px;color:#7a6a58;font-size:12px}
+
+/* ===== completo estilo oficial ===== */
+.nav ul a{white-space:nowrap}.nav ul{gap:0!important}.nav ul li a{padding-left:12px!important;padding-right:12px!important;font-size:14px}.bb b{white-space:nowrap}
+.nav ul li{position:relative}.dd{display:none;position:absolute;top:100%;left:-10px;background:rgba(10,3,4,.97);border:1px solid #6a3a18;min-width:190px;padding:6px 0;z-index:50}
+.nav ul li:hover .dd{display:block}.dd a{display:block;padding:8px 16px;font-size:13px;white-space:nowrap}.dd a:hover{background:#2a0a08;color:#ffd76a}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;place-items:center;z-index:99}.modal.on{display:grid}
+.mbox{background:linear-gradient(#1c0607,#0a0203);border:1px solid #e6b04a;padding:34px 38px;max-width:440px;width:90%;text-align:center;color:#e8d8c0;position:relative;box-shadow:0 0 40px rgba(255,120,40,.35)}
+.mbox h3{font:400 30px "Kaushan Script";color:#ffd76a;margin:0 0 10px}.mbox .code{font:700 26px monospace;letter-spacing:3px;color:#fff;background:#2a0a08;border:1px dashed #e6b04a;padding:12px;margin:14px 0;cursor:pointer}
+.mbox ul{text-align:left;font-size:14px;line-height:1.9}.mbox .x{position:absolute;right:12px;top:6px;cursor:pointer;font-size:22px;color:#e6b04a}
+.mbox .ok{display:inline-block;margin-top:10px;padding:10px 26px;background:linear-gradient(#ffcf6a,#c4741e);color:#2a0800;font-weight:700;text-decoration:none}
+.slide{position:relative;overflow:hidden;background-size:cover;background-position:center;transition:background-image .6s}
+.slide .dots{position:absolute;right:12px;bottom:10px;display:flex;gap:6px}.slide .dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.4);cursor:pointer}.slide .dots i.on{background:#ffd76a}
+.news .tabs a{cursor:pointer}
+.secta{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;margin-top:30px}
+.secta img{width:100%;max-height:520px;object-fit:contain;filter:drop-shadow(0 0 30px rgba(255,120,40,.35));transition:opacity .25s}
+.secta h3{font:400 52px "Kaushan Script";color:#ffd76a;margin:0}.secta .rol{color:#e6b04a;letter-spacing:2px;font-size:13px}.secta p{font-size:16px;line-height:1.8;color:#d8c8b0}
+.sch{cursor:pointer}.sch.on{border-color:#ffd76a!important;box-shadow:0 0 18px rgba(255,180,60,.45)}
+.guia{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.guia div{background:rgba(20,4,5,.85);border:1px solid #4a1a10;padding:18px 20px}.guia h4{margin:0 0 8px;color:#ffd76a;font:400 24px "Kaushan Script"}
+.guia a{display:inline-block;margin:3px 10px 3px 0;font-size:13px;color:#d8c8b0}.guia a:hover{color:#ffd76a}.guia a.pr{color:#7a6a58}
+.gal .tabs2{display:flex;gap:10px;justify-content:center;margin-top:24px}.gal .tabs2 a{padding:8px 22px;border:1px solid #6a3a18;cursor:pointer;color:#d8c8b0}.gal .tabs2 a.on{background:#6a1a0a;color:#ffd76a;border-color:#e6b04a}
+.galg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}.galg img{width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid #4a1a10;transition:.3s}.galg img:hover{transform:scale(1.03);border-color:#e6b04a}
+.galg .vacio{grid-column:1/-1;text-align:center;padding:40px;border:1px dashed #6a3a18;color:#b8a890}
+footer{padding:40px 20px 26px}.fcols{display:flex;justify-content:center;gap:34px;flex-wrap:wrap;margin-bottom:22px}
+.fcols a{display:flex;flex-direction:column;align-items:center;gap:6px;color:#c8b8a0;text-decoration:none;font-size:13px}.fcols a i{font-style:normal;font-size:26px;width:58px;height:58px;display:grid;place-items:center;border:1px solid #6a3a18;border-radius:50%;background:#140405}
+.fcols a:hover i{border-color:#ffd76a;box-shadow:0 0 14px rgba(255,180,60,.4)}
+@media(max-width:800px){.secta,.guia,.galg{grid-template-columns:1fr}}
+</style></head><body>
+<div class="nav"><div class="in">
+ <a class="logo" href="#"><b style="font-family:'Kaushan Script';white-space:nowrap;font-size:26px">Ángeles y Demonios</b></a>
+ <ul><li><a href="#">Inicio</a></li><li><a href="prerregistro.html" style="color:#ffd76a;font-weight:700">⚔ Pre-registro</a></li><li><a href="#noticias">Noticias</a></li><li><a href="datos.html">Centro de datos</a></li><li><a href="#cine">Cine</a></li><li><a href="#escuelas">Escuelas</a></li><li><a href="#galeria">Galería ▾</a><div class="dd"><a href="#galeria" onclick="galT(0)">Arte del juego</a><a href="#galeria" onclick="galT(1)">Música y videos</a><a href="#galeria" onclick="galT(2)">Creaciones de jugadores</a></div></li><li><a href="#">Recarga</a></li><li><a href="#">Soporte ▾</a><div class="dd"><a href="#cuenta">Cambiar mis datos</a><a href="#">Seguridad de la cuenta</a><a href="datos.html">Problemas del juego</a><a href="#">Soporte en línea (WhatsApp)</a><a href="#">Reportar un error</a></div></li></ul>
+ <div class="music off" id="mus" title="Sonido">♫</div>
+</div></div>
+
+<section class="hero">
+ <div class="poster"></div>
+ <video id="vid" src="img/hd/sombra.mp4" poster="img/portada.jpg" autoplay muted playsinline></video>
+ <canvas class="embers" id="emb"></canvas>
+ <div class="brush l">Ángeles</div>
+ <div class="brush r">Demonios</div>
+ <div class="ribbon">Nuevo servidor · 10 escuelas · Economía justa · <em>Próximamente</em></div>
+ <div class="btns">
+  <a class="vb" href="prerregistro.html">Registro</a><a class="vb" href="#">Recarga</a>
+  <a class="bb" href="prerregistro.html"><b>Pre-registro</b><small>PREMIOS ANTICIPADOS</small></a>
+  <a class="bb" href="#" onclick="modal.classList.add('on');return false"><b>Regalo</b><small>PAQUETE DE REGALO</small></a>
+  <a class="chest" href="prerregistro.html"><img src="img/cofre.png" alt=""><b>Beneficios</b></a>
+ </div>
+ <a class="down" href="#noticias">︾</a>
+</section>
+
+<div class="side" id="side"><h4>Comunidad</h4>
+ <a href="#"><i>💬</i>WhatsApp</a><a href="#"><i>👥</i>Facebook</a><a href="#"><i>♪</i>TikTok</a><a href="#"><i>🎮</i>Discord</a><a href="#"><i>📢</i>Canal</a><a href="#"><i>📜</i>Foro</a>
+ <span class="t" onclick="side.classList.toggle('min')">Ocultar ︽</span></div>
+
+<section class="sec" id="noticias"><div class="wrap">
+ <div class="head"><b>Noticias</b><small>NOTICIAS DEL SERVIDOR</small></div>
+ <div class="newsrow">
+  <div class="slide" id="sld"><span id="sldT"></span><div class="dots" id="sldD"></div></div>
+  <div class="news"><div class="tabs" id="ntabs"><a class="on">Últimas</a><a>Noticias</a><a>Anuncios</a><a>Eventos</a><a>Guías</a></div>
+   <ul id="nlist"></ul></div>
+ </div>
+ <div class="head" id="escuelas" style="margin-top:80px"><b>Las 10 escuelas</b><small>ELIGE TU CAMINO</small></div>
+ <div class="schools">
+  <div class="sch" onclick="verS(this)"><b>Shaolin</b></div><div class="sch" onclick="verS(this)"><b>Ming</b></div><div class="sch" onclick="verS(this)"><b>Mendigos</b></div><div class="sch" onclick="verS(this)"><b>Wudang</b></div><div class="sch" onclick="verS(this)"><b>Emei</b></div>
+  <div class="sch" onclick="verS(this)"><b>Xingxiu</b></div><div class="sch" onclick="verS(this)"><b>Tianlong</b></div><div class="sch" onclick="verS(this)"><b>Tianshan</b></div><div class="sch" onclick="verS(this)"><b>Xiaoyao</b></div><div class="sch" onclick="verS(this)"><b>Murong</b></div>
+ </div>
+ <div class="secta"><img id="sImg" alt=""><div><div class="rol" id="sRol"></div><h3 id="sNom"></h3><p id="sTxt"></p><a class="ok" href="prerregistro.html" style="display:inline-block;padding:10px 26px;background:linear-gradient(#ffcf6a,#c4741e);color:#2a0800;font-weight:700;text-decoration:none">Pre-registrarme</a></div></div>
+ <div class="data"><a href="datos.html#gemas">Gemas<small>Valores nv1–9</small></a><a href="datos.html#fusion">Fusión<small>Probabilidades y costos</small></a><a href="datos.html#mejora">Mejora<small>+1 a +99</small></a><a href="datos.html#economia">Economía<small>Reglas del servidor</small></a></div>
+</div></section>
+<section class="sec" id="guia"><div class="wrap">
+ <div class="head"><b>Guía del juego</b><small>CENTRO DE DATOS</small></div>
+ <div class="guia">
+  <div><h4>Guía para nuevos</h4><a href="prerregistro.html">Crear cuenta</a><a class="pr">Requisitos de PC</a><a class="pr">Controles</a><a href="#escuelas">Elegir escuela</a><a class="pr">Primeras misiones</a></div>
+  <div><h4>Para expertos</h4><a class="pr">Misiones de escuela</a><a class="pr">Mazmorras diarias</a><a class="pr">Comercio</a><a class="pr">Mapas del tesoro</a><a class="pr">Misiones de clan</a></div>
+  <div><h4>Mejorar tu personaje</h4><a href="datos.html#gemas">Gemas</a><a href="datos.html#fusion">Fusión de gemas</a><a href="datos.html#mejora">Mejora +1 a +99</a><a href="datos.html#monturas">Monturas</a><a class="pr">Mascotas</a></div>
+  <div><h4>Economía justa</h4><a href="datos.html#economia">Reglas del servidor</a><a href="datos.html#economia">Monedas</a><a href="datos.html#economia">Comercio entre jugadores</a></div>
+  <div><h4>Vida y oficios</h4><a class="pr">Pesca</a><a class="pr">Minería</a><a class="pr">Herbolaria</a><a class="pr">Cultivo</a><a class="pr">Cocina y medicina</a></div>
+  <div><h4>Eventos</h4><a href="prerregistro.html">Pre-registro con premios</a><a class="pr">Batallas de clanes</a><a class="pr">Torneo PvP</a></div>
+ </div>
+ <p style="text-align:center;color:#7a6a58;font-size:12px;margin-top:14px">Las guías en gris se publicarán pronto.</p>
+</div></section>
+<section class="cine" id="cine"><div class="wrap">
+ <div class="head"><b style="font-family:'Kaushan Script'">Cine</b><small>PELÍCULAS DEL MUNDO</small></div>
+ <div class="theater"><div class="screen" id="scr"><span class="tag" id="tg">ESTRENO</span>
+  <video id="mv" preload="metadata" playsinline controls></video>
+  <div class="ov" id="ov"><div class="pl">▶</div><h3 id="tt"></h3><p id="ds"></p></div></div></div>
+ <div class="cart" id="cart"></div>
+</div></section>
+<section class="sec gal" id="galeria"><div class="wrap">
+ <div class="head"><b>Galería</b><small>ARTE · MÚSICA · JUGADORES</small></div>
+ <div class="tabs2" id="gtabs"><a class="on" onclick="galT(0)">Arte del juego</a><a onclick="galT(1)">Música y videos</a><a onclick="galT(2)">Creaciones de jugadores</a></div>
+ <div class="galg" id="galg"></div>
+</div></section>
+<div class="modal" id="modal" onclick="if(event.target==this)this.classList.remove('on')"><div class="mbox"><span class="x" onclick="modal.classList.remove('on')">✕</span>
+ <h3>Regalo de bienvenida</h3><p>Copia este código y canjéalo dentro del juego el día de la apertura.</p>
+ <div class="code" id="gcode" onclick="navigator.clipboard&&navigator.clipboard.writeText(this.textContent);this.title='¡Copiado!'">ANGELES2027</div>
+ <ul><li>🐎 Montura de bienvenida (7 días)</li><li>💎 3 gemas de nivel 3</li><li>📜 5 pergaminos de experiencia doble</li></ul>
+ <small style="color:#9a8a74">Válido hasta el 31/01/2027 · 1 por cuenta</small><br>
+ <a class="ok" href="prerregistro.html">Pre-registrarme y ganar más</a></div></div>
+<footer>
+ <div class="fcols"><a href="#"><i>💬</i>Grupo WhatsApp</a><a href="#"><i>👥</i>Facebook</a><a href="#"><i>♪</i>TikTok</a><a href="#"><i>🎮</i>Discord</a><a href="#"><i>▶</i>YouTube</a></div>
+ © 2026 Ángeles y Demonios · Servidor de Tian Long Ba Bu<br>Juega con moderación. Evita jugar demasiadas horas seguidas.</footer>
+<script>
+// brasas
+const c=document.getElementById('emb'),x=c.getContext('2d');let P=[];
+function rs(){c.width=innerWidth;c.height=c.parentElement.offsetHeight}rs();addEventListener('resize',rs);
+for(let i=0;i<90;i++)P.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2.2+.6,v:Math.random()*.8+.3,d:Math.random()*6.28,h:Math.random()<.25?260:Math.random()*30+5});
+(function f(){x.clearRect(0,0,c.width,c.height);for(const p of P){p.y-=p.v;p.d+=.02;p.x+=Math.sin(p.d)*.5;if(p.y<-10){p.y=c.height+10;p.x=Math.random()*c.width}
+x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fillStyle=`hsla(${p.h},100%,62%,${.5+Math.sin(p.d*3)*.3})`;x.shadowBlur=12;x.shadowColor=`hsl(${p.h},100%,55%)`;x.fill()}requestAnimationFrame(f)})();
+// sonido del video
+mus.onclick=()=>{vid.muted=!vid.muted;mus.classList.toggle('off',vid.muted)};
+
+const F=[['sombra','El Despertar de la Sombra','La noche cae sobre el mundo','1:38'],['juramento','Juramento de Guerra','Un amor entre batallas','0:27'],['final-feliz','Final: Flor Eterna','El amor vence a la guerra','0:23'],['final-triste','Final: Luna de Lágrimas','Lo que la guerra se llevó','0:25']];
+function sel(i,play){const f=F[i];mv.pause();mv.src='img/hd/'+f[0]+'.mp4';mv.poster='img/cine/'+f[0]+'.jpg';tt.textContent=f[1];ds.textContent=f[2];tg.textContent=i?'PELÍCULA '+(i+1):'ESTRENO';scr.classList.remove('playing');
+ document.querySelectorAll('.film').forEach((e,j)=>e.classList.toggle('on',j==i));if(play){vid.pause();mv.play();scr.classList.add('playing')}}
+cart.innerHTML=F.map((f,i)=>`<div class="film" onclick="sel(${i},1);document.getElementById('cine').scrollIntoView({behavior:'smooth'})"><div class="im" style="background-image:url(img/cine/${f[0]}.jpg)"></div><b>${f[1]}</b><small>${f[2]} · ${f[3]}</small></div>`).join('');
+ov.onclick=()=>{vid.pause();mv.play();scr.classList.add('playing')};mv.onpause=()=>{if(!mv.seeking&&mv.currentTime<mv.duration)return};mv.onended=()=>{scr.classList.remove('playing');vid.play()};sel(0);
+
+const PL=['img/hd/sombra.mp4','img/hd/juramento.mp4','img/hd/final-feliz.mp4','img/hd/final-triste.mp4'];let pi=0;
+vid.addEventListener('ended',()=>{pi=(pi+1)%PL.length;vid.src=PL[pi];vid.play()});
+
+// ===== completo estilo oficial =====
+const SECTAS=[["tianshan","Tianshan","Asesino · Control","Golpes veloces desde las nieves eternas. Congela y remata antes de que el rival reaccione."],
+["shaolin","Shaolin","Tanque · Defensa","Cuerpo de hierro y puños de Buda. Aguanta todo y protege a su grupo."],
+["mingjiao","Ming","Guerrero · Daño","Llamas sagradas y fuerza bruta. Arrasa en las batallas de bando."],
+["gaibang","Mendigos","Combo · Daño","La palma de los dieciocho dragones. Golpes encadenados imparables."],
+["wudang","Wudang","Mago · Equilibrio","Taichi y espada celestial. Daño constante con gran defensa."],
+["emei","Emei","Sanadora · Apoyo","Cura y protege. Ningún grupo gana sin una discípula de Emei."],
+["xingxiu","Xingxiu","Veneno · Desgaste","Venenos letales que consumen al enemigo poco a poco."],
+["tianlong","Tianlong","Mago · Control","Técnicas del templo real. Inmoviliza y castiga con energía pura."],
+["xiaoyao","Xiaoyao","Mago · Área","Abanicos y trampas. Daño enorme a muchos enemigos a la vez."],
+["murong","Murong","Espadachín · Reflejo","Devuelve al rival su propia técnica. Elegancia y precisión."]];
+const SM={tianshan:'Tianshan',shaolin:'Shaolin',mingjiao:'Ming',gaibang:'Mendigos',wudang:'Wudang',emei:'Emei',xingxiu:'Xingxiu',tianlong:'Tianlong',xiaoyao:'Xiaoyao',murong:'Murong'};
+function verS(el){const k=Object.keys(SM).find(k=>SM[k]==el.querySelector('b').textContent);const x=SECTAS.find(a=>a[0]==k)||SECTAS.find(a=>a[0].startsWith(k.slice(0,4)));if(!x)return;
+ document.querySelectorAll('.sch').forEach(e=>e.classList.toggle('on',e==el));sImg.style.opacity=0;setTimeout(()=>{sImg.src='img/pre/s-'+x[0]+'.png';sImg.style.opacity=1},200);sNom.textContent=x[1];sRol.textContent=x[2];sTxt.textContent=x[3]}
+verS(document.querySelector('.sch'));
+const SL=[['img/pre/hero.jpg','⚔ Pre-registro abierto: premios para los primeros 100','prerregistro.html'],['img/pre/shot2.jpg','10 escuelas legendarias te esperan','#escuelas'],['img/pre/shot3.jpg','Economía justa: lingotes solo por recarga','datos.html#economia'],['img/pre/shot4.jpg','Cine: mira las películas del mundo','#cine']];let si=0;
+sldD.innerHTML=SL.map((_,i)=>`<i onclick="event.stopPropagation();verSl(${i})"></i>`).join('');
+function verSl(i){si=i;sld.style.backgroundImage=`url(${SL[i][0]})`;sldT.textContent=SL[i][1];sldD.querySelectorAll('i').forEach((d,j)=>d.classList.toggle('on',j==i))}
+sld.onclick=()=>location.href=SL[si][2];sld.style.cursor='pointer';verSl(0);setInterval(()=>verSl((si+1)%SL.length),5000);
+const N=[
+ ['Anuncios','[Anuncio]','Economía justa: lingotes solo por recarga','datos.html#economia','12/12'],
+ ['Eventos','[Evento]','Pre-registro abierto: gana premios antes de la apertura','prerregistro.html','12/12'],
+ ['Guías','[Guía]','Fusión de gemas: 5 iguales = 100 %','datos.html#fusion','12/12'],
+ ['Guías','[Guía]','Mejora de equipo hasta +99','datos.html#mejora','12/12'],
+ ['Guías','[Datos]','Todas las gemas y sus valores','datos.html#gemas','12/12'],
+ ['Noticias','[Noticia]','Ángeles y Demonios: así es el nuevo servidor','#escuelas','12/12'],
+ ['Noticias','[Noticia]','Estreno en el Cine: El Despertar de la Sombra','#cine','12/12'],
+ ['Eventos','[Evento]','Apertura del servidor: regalos de bienvenida','#','Pronto'],
+ ['Anuncios','[Anuncio]','Código de regalo de bienvenida disponible','#','12/12']];
+function verN(t){nlist.innerHTML=N.filter(n=>t=='Últimas'||n[0]==t).slice(0,5).map(n=>`<li><a href="${n[3]}"><em>${n[1]}</em>${n[2]}</a><span class="time">${n[4]}</span></li>`).join('');
+ ntabs.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.textContent==t))}
+ntabs.querySelectorAll('a').forEach(a=>a.onclick=()=>verN(a.textContent));verN('Últimas');
+const GAL=[['img/pre/shot1.jpg','img/pre/shot2.jpg','img/pre/shot3.jpg','img/pre/shot4.jpg','img/pre/shot5.jpg','img/pre/hero.jpg'].map(u=>`<img src="${u}" loading="lazy" onclick="window.open('${u}')">`).join(''),
+ F.map((f,i)=>`<img src="img/cine/${f[0]}.jpg" loading="lazy" title="${f[1]}" onclick="sel(${i},1);cine.scrollIntoView({behavior:'smooth'})">`).join(''),
+ '<div class="vacio">🎨 ¿Hiciste un dibujo, video o captura del juego? Envíalo por WhatsApp o Facebook y lo publicamos aquí con tu nombre.</div>'];
+function galT(i){galg.innerHTML=GAL[i];gtabs.querySelectorAll('a').forEach((a,j)=>a.classList.toggle('on',j==i))}galT(0);
+</script></body></html>

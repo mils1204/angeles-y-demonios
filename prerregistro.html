@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ángeles y Demonios — Servidor Privado</title>
+<meta name="description" content="¡Pre-registro abierto! Regístrate antes de la apertura de Ángeles y Demonios y gana montura, gemas y lingotes gratis.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="⚔️ Ángeles y Demonios — ¡Pre-registro abierto!">
+<meta property="og:description" content="Regístrate antes de la apertura y gana premios exclusivos: montura, gemas y lingotes. ¡Los primeros 100 reciben premio épico!">
+<meta property="og:image" content="img/pre/og-imagen.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--oro:#e8c370;--oro2:#b8862f;--rojo:#b3261e;--fondo:#0b0a0f;--panel:#15131b;--linea:#2a2533;--txt:#e9e4d8;--suave:#a39c8e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;background:var(--fondo);color:var(--txt);line-height:1.55}
+a{color:inherit;text-decoration:none}
+.cont{max-width:1180px;margin:auto;padding:0 20px}
+/* NAV */
+nav{position:sticky;top:0;z-index:50;background:rgba(11,10,15,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
+nav .cont{display:flex;align-items:center;gap:28px;height:68px}
+.logo{font-family:Cinzel;font-weight:800;font-size:22px;color:var(--oro);letter-spacing:1px}
+.logo span{color:var(--rojo)}
+.menu{display:flex;gap:22px;flex:1;font-size:14px;color:var(--suave)}
+.menu a:hover{color:var(--oro)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer;border:0;transition:.2s}
+.btn-oro{background:linear-gradient(180deg,var(--oro),var(--oro2));color:#1a1206;box-shadow:0 4px 20px rgba(232,195,112,.25)}
+.btn-oro:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(232,195,112,.4)}
+.btn-borde{border:1px solid var(--oro2);color:var(--oro);background:transparent}
+.btn-borde:hover{background:rgba(232,195,112,.08)}
+.hamb{display:none;font-size:26px;background:none;border:0;color:var(--oro)}
+/* HERO */
+.hero{position:relative;min-height:88vh;display:flex;align-items:center;overflow:hidden;
+background:radial-gradient(ellipse at 70% 30%,rgba(179,38,30,.35),transparent 55%),radial-gradient(ellipse at 20% 80%,rgba(232,195,112,.15),transparent 50%),linear-gradient(180deg,#120f18,#0b0a0f)}
+.hero::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300'%3E%3Cpath d='M0 300 L120 140 L200 210 L320 60 L430 190 L520 120 L600 220 L600 300Z' fill='%23ffffff' fill-opacity='.025'/%3E%3C/svg%3E") bottom/cover no-repeat}
+.hero .cont{position:relative;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.etiq{display:inline-block;padding:6px 14px;border:1px solid var(--oro2);border-radius:20px;color:var(--oro);font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:22px}
+h1{font-family:Cinzel;font-size:clamp(40px,6vw,74px);line-height:1.05;margin-bottom:20px;background:linear-gradient(180deg,#fff3d0,var(--oro) 60%,var(--oro2));-webkit-background-clip:text;color:transparent}
+.hero p{color:var(--suave);font-size:18px;max-width:540px;margin-bottom:32px}
+.acciones{display:flex;gap:14px;flex-wrap:wrap}
+.acciones .btn{padding:16px 30px;font-size:16px}
+.estado{background:rgba(21,19,27,.8);border:1px solid var(--linea);border-radius:16px;padding:26px}
+.estado h3{font-family:Cinzel;color:var(--oro);margin-bottom:18px;font-size:18px}
+.fila{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--linea);font-size:14px}
+.fila:last-child{border:0}
+.on{color:#5fd38d;font-weight:700}.on::before{content:"● "}
+/* SECCIONES */
+section{padding:90px 0}
+.titulo{text-align:center;margin-bottom:50px}
+.titulo small{color:var(--rojo);letter-spacing:3px;font-weight:700;font-size:12px;text-transform:uppercase}
+.titulo h2{font-family:Cinzel;font-size:38px;color:var(--oro);margin-top:6px}
+.rejilla{display:grid;gap:22px}
+.r3{grid-template-columns:repeat(3,1fr)}.r4{grid-template-columns:repeat(4,1fr)}
+.tarjeta{background:var(--panel);border:1px solid var(--linea);border-radius:14px;padding:26px;transition:.25s}
+.tarjeta:hover{border-color:var(--oro2);transform:translateY(-4px)}
+.tarjeta .ico{font-size:30px;margin-bottom:12px}
+.tarjeta h4{font-size:17px;margin-bottom:8px;color:var(--oro)}
+.tarjeta p{color:var(--suave);font-size:14px}
+/* DESCARGA */
+.descarga{background:linear-gradient(180deg,#100e15,#0b0a0f)}
+.desc-item{display:flex;flex-direction:column;gap:10px}
+.desc-item .peso{color:var(--suave);font-size:13px}
+.desc-item .btn{justify-content:center;margin-top:8px}
+.req{margin-top:30px;width:100%;border-collapse:collapse;font-size:14px}
+.req th,.req td{padding:12px;border-bottom:1px solid var(--linea);text-align:left}
+.req th{color:var(--oro)}
+.req td{color:var(--suave)}
+/* NOTICIAS */
+.tabs{display:flex;gap:8px;justify-content:center;margin-bottom:26px}
+.tab{padding:8px 18px;border-radius:20px;border:1px solid var(--linea);color:var(--suave);cursor:pointer;font-size:14px;background:none}
+.tab.act{background:var(--oro);color:#1a1206;border-color:var(--oro)}
+.noticia{display:flex;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--linea)}
+.noticia:hover{background:var(--panel)}
+.noticia b{color:var(--rojo);font-size:12px;margin-right:12px}
+.noticia span{color:var(--suave);font-size:13px}
+/* RANKING */
+.rank td:first-child{color:var(--oro);font-weight:700;width:50px}
+/* REFERIDOS / FORMULARIOS */
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.pasos li{list-style:none;display:flex;gap:14px;margin-bottom:18px}
+.pasos .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--rojo);display:grid;place-items:center;font-weight:700}
+.form{background:var(--panel);border:1px solid var(--linea);border-radius:16px;padding:30px}
+.form h3{font-family:Cinzel;color:var(--oro);margin-bottom:18px}
+.form input{width:100%;padding:13px 14px;margin-bottom:12px;background:#0e0d12;border:1px solid var(--linea);border-radius:8px;color:var(--txt);font-size:14px}
+.form input:focus{outline:none;border-color:var(--oro2)}
+.form .btn{width:100%;justify-content:center}
+.aviso{font-size:12px;color:var(--suave);margin-top:10px}
+.msg{margin-top:12px;font-size:14px;color:#5fd38d;display:none}
+/* FOOTER */
+footer{border-top:1px solid var(--linea);padding:40px 0;color:var(--suave);font-size:13px;text-align:center}
+footer .redes{display:flex;gap:14px;justify-content:center;margin-bottom:14px}
+footer .redes a{width:40px;height:40px;border-radius:50%;border:1px solid var(--linea);display:grid;place-items:center}
+footer .redes a:hover{border-color:var(--oro)}
+/* PRE-REGISTRO */
+.crono{display:flex;gap:12px;margin:22px 0}
+.crono div{background:var(--panel);border:1px solid var(--oro2);border-radius:12px;padding:12px 6px;min-width:72px;text-align:center}
+.crono b{display:block;font-family:Cinzel;font-size:34px;color:var(--oro);line-height:1}
+.crono span{font-size:11px;color:var(--suave);text-transform:uppercase;letter-spacing:1px}
+.premio.lleno{opacity:.5}.premio .cupo{font-size:12px;color:var(--rojo);font-weight:700}
+.barra{height:14px;background:#0e0d12;border:1px solid var(--linea);border-radius:10px;overflow:hidden;margin:10px 0}
+.barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--oro2),var(--oro));transition:width 1s}
+.metas{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;font-size:13px;color:var(--suave);text-align:center}
+.metas .ok{color:var(--oro)}
+.compartir{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.compartir a{flex:1;min-width:120px;text-align:center;padding:11px;border-radius:8px;font-weight:700;font-size:14px;color:#fff}
+body:not(.abierto) .preabre,body.abierto .antes{display:none!important}
+@media(max-width:560px){.crono div{min-width:0;flex:1}.crono b{font-size:26px}.metas{grid-template-columns:1fr 1fr}}
+/* MÓVIL */
+@media(max-width:900px){
+.menu{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--fondo);padding:20px;border-bottom:1px solid var(--linea)}
+.menu.abierto{display:flex}.hamb{display:block;margin-left:auto}
+nav .btn-oro{display:none}
+.hero .cont,.dos{grid-template-columns:1fr}.r3,.r4{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){.r3,.r4{grid-template-columns:1fr}.titulo h2{font-size:30px}}
+/* ===== DISEÑO ÉPICO ===== */
+.hero{min-height:100vh;background:#000}
+.hero::before{content:"";position:absolute;inset:0;background:url(img/pre/hero.jpg) center top/cover no-repeat;animation:zoom 22s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,6,10,.92) 0%,rgba(8,6,10,.55) 45%,rgba(8,6,10,.1) 75%),linear-gradient(0deg,var(--fondo) 0%,transparent 30%)}
+.hero .cont{z-index:2}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.08)}}
+h1{text-shadow:none;filter:drop-shadow(0 4px 18px rgba(0,0,0,.8))}
+.hero p{color:#ddd3bf;text-shadow:0 2px 8px #000}
+.estado{backdrop-filter:blur(8px);background:rgba(12,10,16,.7);border-color:rgba(232,195,112,.35)}
+.crono div{background:linear-gradient(180deg,rgba(40,28,12,.85),rgba(12,10,16,.9));border:1px solid var(--oro2);box-shadow:inset 0 0 18px rgba(232,195,112,.15),0 6px 20px rgba(0,0,0,.6);position:relative}
+.crono div::before{content:"";position:absolute;inset:4px;border:1px solid rgba(232,195,112,.25);border-radius:8px;pointer-events:none}
+.crono b{text-shadow:0 0 18px rgba(232,195,112,.6)}
+.btn-oro{animation:brillo 2.4s infinite}
+@keyframes brillo{50%{box-shadow:0 0 34px rgba(232,195,112,.65)}}
+.titulo h2{background:linear-gradient(180deg,#fff3d0,var(--oro) 55%,var(--oro2));-webkit-background-clip:text;color:transparent;font-size:44px}
+.titulo h2::after{content:"";display:block;width:180px;height:14px;margin:10px auto 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 14'%3E%3Cpath d='M0 7H70M110 7H180' stroke='%23b8862f'/%3E%3Cpath d='M90 1L97 7L90 13L83 7Z' fill='%23e8c370'/%3E%3C/svg%3E") center/contain no-repeat}
+#prerregistro{background:linear-gradient(rgba(11,10,15,.88),rgba(11,10,15,.94)),url(img/pre/bg-screen-2.jpg) center/cover fixed!important}
+#sectas{background:linear-gradient(rgba(11,10,15,.82),rgba(11,10,15,.92)),url(img/pre/bg-screen-4.jpg) center/cover fixed}
+#galeria{background:#08070b}
+.premio{background:linear-gradient(180deg,rgba(45,32,14,.9),rgba(21,19,27,.95));border-color:rgba(232,195,112,.35)}
+.premio:first-child{border-color:var(--oro);box-shadow:0 0 30px rgba(232,195,112,.25)}
+.sec-wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center}
+.sec-img{position:relative;aspect-ratio:680/866;max-height:620px;margin:auto}
+.sec-img img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 20px 40px rgba(0,0,0,.7));transition:opacity .35s}
+.sec-info h3{font-family:Cinzel;font-size:40px;color:var(--oro);margin-bottom:6px}
+.sec-info .rol{color:var(--rojo);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:13px;margin-bottom:16px}
+.sec-info p{color:#d6cdb9;margin-bottom:22px}
+.sec-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.sec-tabs button{padding:9px 14px;border-radius:6px;border:1px solid var(--linea);background:rgba(21,19,27,.8);color:var(--suave);cursor:pointer;font-weight:600}
+.sec-tabs button.act,.sec-tabs button:hover{border-color:var(--oro);color:#1a1206;background:linear-gradient(180deg,var(--oro),var(--oro2))}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gal div{aspect-ratio:16/10;border-radius:10px;overflow:hidden;border:1px solid var(--linea)}
+.gal img{width:100%;height:100%;object-fit:cover;object-position:top;transition:.4s}
+.gal div:hover img{transform:scale(1.07)}
+.gal div:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.revela{opacity:0;transform:translateY(30px);transition:.8s}.revela.vis{opacity:1;transform:none}
+@media(max-width:900px){.sec-wrap{grid-template-columns:1fr}.sec-img{max-height:420px}.gal{grid-template-columns:1fr 1fr}.hero::after{background:linear-gradient(0deg,rgba(8,6,10,.95) 35%,rgba(8,6,10,.35))}#prerregistro,#sectas{background-attachment:scroll!important}}
+.logo,.menu a,nav .btn{white-space:nowrap}.menu{gap:16px;font-size:13px}@media(max-width:1200px) and (min-width:901px){.menu a[href="#recarga"],.menu a[href="#bandos"]{display:none}}
+</style>
+</head>
+<body>
+
+<nav><div class="cont">
+  <a href="#" class="logo">ÁNGELES <span>Y DEMONIOS</span></a>
+  <div class="menu" id="menu">
+    <a href="#inicio">Inicio</a><a href="#prerregistro">Pre-registro</a><a href="#sectas">Sectas</a><a href="#bandos">Bandos</a><a href="#descargar">Descargar</a><a href="#noticias">Noticias</a>
+    <a href="#ranking">Ranking</a><a href="#referidos">Referidos</a><a href="#recarga">Recarga</a><a href="#cuenta">Cuenta</a>
+  </div>
+  <a href="#prerregistro" class="btn btn-oro">Pre-registro</a>
+  <button class="hamb" onclick="menu.classList.toggle('abierto')">☰</button>
+</div></nav>
+
+<header class="hero" id="inicio"><div class="cont">
+  <div>
+    <div class="etiq" id="etiq">Pre-registro abierto · Temporada 1</div>
+    <h1>Elige tu bando: luz u oscuridad</h1>
+    <p>Ángeles contra demonios en una guerra eterna. Artes marciales, sectas, monturas y combates épicos. Experiencia equilibrada, sin pagar para ganar, en español.</p>
+    <div class="crono" id="crono"><div><b id="cd">00</b><span>Días</span></div><div><b id="ch">00</b><span>Horas</span></div><div><b id="cm">00</b><span>Min</span></div><div><b id="cs">00</b><span>Seg</span></div></div>
+    <div class="acciones">
+      <a href="#prerregistro" class="btn btn-oro antes">🎁 Pre-registrarme gratis</a>
+      <a href="#descargar" class="btn btn-oro preabre">⬇ Descargar juego</a>
+      <a href="#cuenta" class="btn btn-borde preabre">Registrarse gratis</a>
+    </div>
+  </div>
+  <div class="estado">
+    <h3>Estado del servidor</h3>
+    <div class="fila"><span>Servidor</span><span class="on" id="estadoSrv">Próximamente</span></div>
+    <div class="fila antes"><span>Pre-registrados</span><b class="nreg">—</b></div>
+    <div class="fila preabre"><span>Jugadores conectados</span><b id="jug">—</b></div>
+    <div class="fila"><span>Experiencia</span><b>x5</b></div>
+    <div class="fila"><span>Nivel máximo</span><b>119</b></div>
+    <div class="fila"><span>Idiomas</span><b>Español · English · Tiếng Việt</b></div>
+  </div>
+</div></header>
+
+<section id="prerregistro" style="background:#100e15"><div class="cont">
+  <div class="titulo"><small>Antes de la apertura</small><h2>Pre-registro con premios</h2></div>
+  <div class="rejilla r3">
+    <div class="tarjeta premio" style="text-align:center"><div class="ico">🐉</div><h4>Primeros 100</h4><p>Montura épica + 10 gemas nv3 + 500 lingotes atados + título "Fundador"</p><div class="cupo" id="cupo1"></div></div>
+    <div class="tarjeta premio" style="text-align:center"><div class="ico">💎</div><h4>Del 101 al 1.000</h4><p>Montura rara + 5 gemas nv2 + 200 lingotes atados</p><div class="cupo" id="cupo2"></div></div>
+    <div class="tarjeta premio" style="text-align:center"><div class="ico">🎁</div><h4>Todos los demás</h4><p>Paquete de bienvenida + 100 lingotes atados</p><div class="cupo">Sin límite</div></div>
+  </div>
+  <div class="dos" style="margin-top:30px">
+    <div class="form">
+      <h3>Reserva tu premio</h3>
+      <input id="pNom" placeholder="Nombre o apodo"><input id="pCor" type="email" placeholder="Correo"><input id="pWsp" placeholder="WhatsApp (opcional)">
+      <button class="btn btn-oro" onclick="preReg()">🎁 Pre-registrarme</button>
+      <div class="msg" id="pMsg"></div>
+      <p class="aviso">Recibirás tu código de premio por correo el día de apertura. Una inscripción por correo.</p>
+      <div id="pComp" style="display:none"><p class="aviso" style="color:var(--oro)">Comparte y gana +1 premio extra por cada 3 amigos que se registren con tu enlace:</p><div class="compartir" id="botComp"></div></div>
+    </div>
+    <div class="form">
+      <h3>Metas de la comunidad</h3>
+      <p><b class="nreg">—</b> guerreros pre-registrados</p>
+      <div class="barra"><i id="barra"></i></div>
+      <div class="metas" id="metas"></div>
+      <p class="aviso">Cada meta alcanzada desbloquea un premio para TODOS los pre-registrados.</p>
+      <h3 style="margin-top:22px">Compártelo</h3>
+      <div class="compartir" id="botComp2"></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="sectas"><div class="cont">
+  <div class="titulo"><small>10 escuelas marciales</small><h2>Elige tu secta</h2></div>
+  <div class="sec-wrap revela">
+    <div class="sec-img"><img id="secImg" src="img/pre/s-tianshan.png" alt="Secta"></div>
+    <div class="sec-info">
+      <h3 id="secNom"></h3><div class="rol" id="secRol"></div><p id="secTxt"></p>
+      <div class="sec-tabs" id="secTabs"></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="galeria"><div class="cont">
+  <div class="titulo"><small>Así se ve el mundo</small><h2>Galería</h2></div>
+  <div class="gal revela"><div><img src="img/pre/shot1.jpg" alt=""></div><div><img src="img/pre/shot2.jpg" alt=""></div><div><img src="img/pre/shot3.jpg" alt=""></div><div><img src="img/pre/shot4.jpg" alt=""></div><div><img src="img/pre/shot5.jpg" alt=""></div></div>
+</div></section>
+
+<section id="bandos"><div class="cont">
+  <div class="titulo"><small>La guerra eterna</small><h2>Elige tu bando</h2></div>
+  <div class="rejilla" style="grid-template-columns:1fr 1fr">
+    <div class="tarjeta" style="text-align:center;background:linear-gradient(180deg,#2a2418,#15131b);border-color:#b8862f"><div class="ico" style="font-size:56px">😇</div><h4 style="font-family:Cinzel;font-size:26px">Ángeles</h4><p>Guardianes de la luz. Protegen, sanan y castigan con fuego sagrado.</p></div>
+    <div class="tarjeta" style="text-align:center;background:linear-gradient(180deg,#2a1214,#15131b);border-color:#b3261e"><div class="ico" style="font-size:56px">😈</div><h4 style="font-family:Cinzel;font-size:26px;color:#e05a50">Demonios</h4><p>Señores de la sombra. Poder bruto, maldiciones y furia sin límites.</p></div>
+  </div>
+</div></section>
+
+<section><div class="cont">
+  <div class="titulo"><small>Por qué jugar</small><h2>Características</h2></div>
+  <div class="rejilla r4">
+    <div class="tarjeta"><div class="ico">⚔️</div><h4>Sectas clásicas</h4><p>Elige tu secta y domina sus artes marciales únicas.</p></div>
+    <div class="tarjeta"><div class="ico">🐉</div><h4>Monturas</h4><p>Cientos de monturas para recorrer el mundo con estilo.</p></div>
+    <div class="tarjeta"><div class="ico">🧙</div><h4>Sistema de maestro</h4><p>Aprende de un maestro y gana premios al subir de nivel.</p></div>
+    <div class="tarjeta"><div class="ico">⚖️</div><h4>Economía justa</h4><p>Nada de lingotes gratis: el progreso se gana jugando.</p></div>
+  </div>
+</div></section>
+
+<section class="descarga preabre" id="descargar"><div class="cont">
+  <div class="titulo"><small>Empieza ya</small><h2>Descargar</h2></div>
+  <div class="rejilla r3">
+    <div class="tarjeta desc-item"><div class="ico">💿</div><h4>Cliente completo</h4><span class="peso">Instalador · ~10 GB</span><p>Todo lo necesario para jugar desde cero.</p><a href="#" class="btn btn-oro">⬇ Descargar</a></div>
+    <div class="tarjeta desc-item"><div class="ico">🩹</div><h4>Parche</h4><span class="peso">Actualización · última versión</span><p>Si ya tienes el cliente, solo instala el parche.</p><a href="#" class="btn btn-borde">⬇ Descargar parche</a></div>
+    <div class="tarjeta desc-item"><div class="ico">🛠️</div><h4>Herramientas</h4><span class="peso">DirectX · Visual C++</span><p>Instálalas si el juego no abre.</p><a href="#" class="btn btn-borde">⬇ Descargar</a></div>
+  </div>
+  <table class="req">
+    <tr><th>Requisitos</th><th>Mínimo</th><th>Recomendado</th></tr>
+    <tr><td>Sistema</td><td>Windows 10 64-bit</td><td>Windows 10/11 64-bit</td></tr>
+    <tr><td>Procesador</td><td>Intel i3</td><td>Intel i5 o superior</td></tr>
+    <tr><td>Memoria</td><td>4 GB</td><td>8 GB</td></tr>
+    <tr><td>Disco</td><td>15 GB libres</td><td>20 GB SSD</td></tr>
+  </table>
+</div></section>
+
+<section id="noticias"><div class="cont">
+  <div class="titulo"><small>Lo último</small><h2>Noticias</h2></div>
+  <div class="tabs">
+    <button class="tab act" data-t="todo">Todo</button><button class="tab" data-t="aviso">Avisos</button>
+    <button class="tab" data-t="evento">Eventos</button><button class="tab" data-t="parche">Parches</button>
+  </div>
+  <div id="lista"></div>
+</div></section>
+
+<section id="ranking" style="background:#100e15"><div class="cont">
+  <div class="titulo"><small>Los mejores</small><h2>Ranking</h2></div>
+  <div class="tabs">
+    <button class="tab act">Nivel</button><button class="tab">Poder</button><button class="tab">Riqueza</button>
+  </div>
+  <table class="req rank">
+    <tr><th>#</th><th>Personaje</th><th>Secta</th><th>Nivel</th></tr>
+    <tr><td>1</td><td>—</td><td>—</td><td>—</td></tr>
+    <tr><td>2</td><td>—</td><td>—</td><td>—</td></tr>
+    <tr><td>3</td><td>—</td><td>—</td><td>—</td></tr>
+  </table>
+  <p class="aviso" style="text-align:center">Se llenará solo cuando la página se conecte al servidor.</p>
+</div></section>
+
+<section id="referidos"><div class="cont dos">
+  <div>
+    <div class="titulo" style="text-align:left;margin-bottom:24px"><small>Invita y gana</small><h2>Referidos</h2></div>
+    <ul class="pasos">
+      <li><div class="n">1</div><div><b>Copia tu enlace</b><br><span class="aviso">Lo encuentras en tu cuenta.</span></div></li>
+      <li><div class="n">2</div><div><b>Tu amigo se registra</b><br><span class="aviso">Con tu enlace, con correo verificado.</span></div></li>
+      <li><div class="n">3</div><div><b>Recarga de verdad</b><br><span class="aviso">Cuando recarga, tú recibes un premio en objetos dentro del juego.</span></div></li>
+    </ul>
+  </div>
+  <div class="form">
+    <h3>Tu enlace de invitación</h3>
+    <input id="enlace" value="Inicia sesión para ver tu enlace" readonly>
+    <button class="btn btn-oro" onclick="navigator.clipboard.writeText(enlace.value)">📋 Copiar enlace</button>
+    <p class="aviso">Antiabuso: una cuenta por correo/teléfono; premios solo con recarga confirmada.</p>
+  </div>
+</div></section>
+
+<section id="recarga" style="background:#100e15"><div class="cont">
+  <div class="titulo"><small>Apoya al servidor</small><h2>Recarga</h2></div>
+  <div class="rejilla r4">
+    <div class="tarjeta" style="text-align:center"><div class="ico">💰</div><h4>100 lingotes</h4><p>S/ 10</p></div>
+    <div class="tarjeta" style="text-align:center"><div class="ico">💰</div><h4>500 lingotes</h4><p>S/ 45</p></div>
+    <div class="tarjeta" style="text-align:center"><div class="ico">💎</div><h4>1.000 lingotes</h4><p>S/ 85</p></div>
+    <div class="tarjeta" style="text-align:center"><div class="ico">👑</div><h4>5.000 lingotes</h4><p>S/ 400</p></div>
+  </div>
+  <p class="aviso" style="text-align:center;margin-top:20px">Precios de ejemplo. Los lingotes llegan al entrar o cambiar de mapa.</p>
+</div></section>
+
+<section id="cuenta"><div class="cont dos">
+  <div class="form">
+    <h3>Crear cuenta</h3>
+    <input placeholder="Usuario"><input type="email" placeholder="Correo"><input type="password" placeholder="Contraseña">
+    <input placeholder="Código de referido (opcional)" id="ref">
+    <button class="btn btn-oro" onclick="ok(this)">Registrarme</button>
+    <div class="msg">✔ Formulario listo (falta conectar al servidor).</div>
+  </div>
+  <div class="form">
+    <h3>Iniciar sesión</h3>
+    <input placeholder="Usuario"><input type="password" placeholder="Contraseña">
+    <button class="btn btn-borde" onclick="ok(this)">Entrar</button>
+    <div class="msg">✔ Formulario listo (falta conectar al servidor).</div>
+    <p class="aviso">¿Olvidaste tu contraseña? <a href="#" style="color:var(--oro)">Recuperar</a></p>
+  </div>
+</div></section>
+
+<footer><div class="cont">
+  <div class="redes"><a href="#">f</a><a href="#">▶</a><a href="#">💬</a></div>
+  © 2026 Ángeles y Demonios · Servidor privado sin fines oficiales.
+</div></footer>
+
+<script>
+const N=[["aviso","Apertura del servidor","2026-12-11"],["evento","Evento de bienvenida: fuegos y regalos","2026-12-10"],["parche","Traducción al español mejorada","2026-12-09"],["evento","Sistema de maestro y discípulo","2026-12-08"]];
+function pintar(t){lista.innerHTML=N.filter(n=>t=="todo"||n[0]==t).map(n=>`<a href="#" class="noticia"><div><b>[${n[0].toUpperCase()}]</b>${n[1]}</div><span>${n[2]}</span></a>`).join("")}
+document.querySelectorAll('#noticias .tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('#noticias .tab').forEach(x=>x.classList.remove('act'));b.classList.add('act');pintar(b.dataset.t)});
+document.querySelectorAll('#ranking .tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('#ranking .tab').forEach(x=>x.classList.remove('act'));b.classList.add('act')});
+pintar("todo");
+const r=new URLSearchParams(location.search).get("ref");if(r)ref.value=r;
+function ok(b){b.nextElementSibling.style.display="block"}
+document.querySelectorAll('.menu a').forEach(a=>a.onclick=()=>menu.classList.remove('abierto'));
+
+// ===== PRE-REGISTRO (cambiar aquí) =====
+const APERTURA=new Date("2027-01-15T20:00:00-05:00"); // fecha de apertura (hora Perú)
+const API_REG="";      // URL del servidor/Google Sheets para guardar (vacío = falta conectar)
+const BASE_REG=0;      // registrados actuales (se leerá del servidor)
+const METAS=[[500,"Doble EXP 3 días"],[1000,"Montura para todos"],[3000,"Caja de gemas"],[5000,"Evento x2 drop"]];
+const URL_SITIO=location.href.split("?")[0].split("#")[0];
+function compartir(id,link){const t=encodeURIComponent("⚔️ ¡Pre-regístrate gratis en Ángeles y Demonios y gana montura, gemas y lingotes antes de la apertura! ");const u=encodeURIComponent(link);
+document.getElementById(id).innerHTML=`<a style="background:#1877f2" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=${u}">Facebook</a><a style="background:#25d366" target="_blank" href="https://wa.me/?text=${t}${u}">WhatsApp</a><a style="background:#333" href="#" onclick="navigator.clipboard.writeText('${link}');this.textContent='¡Copiado! Pégalo en TikTok';return false">TikTok / copiar</a>`}
+compartir("botComp2",URL_SITIO);
+function pintarReg(n){document.querySelectorAll('.nreg').forEach(e=>e.textContent=n.toLocaleString('es'));
+const max=METAS[METAS.length-1][0];barra.style.width=Math.min(100,n/max*100)+"%";
+metas.innerHTML=METAS.map(m=>`<div class="${n>=m[0]?'ok':''}">${n>=m[0]?'✅':'🔒'} ${m[0].toLocaleString('es')}<br>${m[1]}</div>`).join("");
+cupo1.textContent=n>=100?"Agotado":`Quedan ${100-n}`;cupo2.textContent=n>=1000?"Agotado":`Quedan ${Math.min(900,1000-n)}`;}
+pintarReg(BASE_REG);
+if(API_REG){fetch(API_REG).then(r=>r.json()).then(j=>pintarReg(j.total||0)).catch(()=>{})}
+async function preReg(){const nom=pNom.value.trim(),cor=pCor.value.trim();
+if(!nom||!/^\S+@\S+\.\S+$/.test(cor)){pMsg.style.color="#e57373";pMsg.textContent="Escribe tu nombre y un correo válido.";pMsg.style.display="block";return}
+const datos={nombre:nom,correo:cor,whatsapp:pWsp.value.trim(),ref:new URLSearchParams(location.search).get("ref")||""};
+if(API_REG){try{await fetch(API_REG,{method:"POST",mode:"no-cors",body:JSON.stringify(datos)})}catch(e){}}
+pMsg.style.color="#5fd38d";pMsg.textContent=API_REG?"✔ ¡Listo! Tu premio está reservado.":"✔ Formulario listo (falta conectar al servidor).";pMsg.style.display="block";
+const link=URL_SITIO+"?ref="+encodeURIComponent(cor.split("@")[0]);compartir("botComp",link);pComp.style.display="block"}
+function tic(){const d=APERTURA-new Date();
+if(d<=0){document.body.classList.add("abierto");
+crono.style.display="none";etiq.textContent="Servidor abierto · Temporada 1";estadoSrv.textContent="En línea";return}
+const z=x=>String(Math.floor(x)).padStart(2,"0");cd.textContent=z(d/864e5);ch.textContent=z(d/36e5%24);cm.textContent=z(d/6e4%60);cs.textContent=z(d/1e3%60);setTimeout(tic,1000)}
+tic();
+
+const SECTAS=[["tianshan","Tianshan","Asesino · Control","Golpes veloces desde las nieves eternas. Congela y remata antes de que el rival reaccione."],
+["shaolin","Shaolin","Tanque · Defensa","Cuerpo de hierro y puños de Buda. Aguanta todo y protege a su grupo."],
+["mingjiao","Ming","Guerrero · Daño","Llamas sagradas y fuerza bruta. Arrasa en las batallas de bando."],
+["gaibang","Mendigos","Combo · Daño","La palma de los dieciocho dragones. Golpes encadenados imparables."],
+["wudang","Wudang","Mago · Equilibrio","Taichi y espada celestial. Daño constante con gran defensa."],
+["emei","Emei","Sanadora · Apoyo","Cura y protege. Ningún grupo gana sin una discípula de Emei."],
+["xingxiu","Xingxiu","Veneno · Desgaste","Venenos letales que consumen al enemigo poco a poco."],
+["tianlong","Tianlong","Mago · Control","Técnicas del templo real. Inmoviliza y castiga con energía pura."],
+["xiaoyao","Xiaoyao","Mago · Área","Abanicos y trampas. Daño enorme a muchos enemigos a la vez."],
+["murong","Murong","Espadachín · Reflejo","Devuelve al rival su propia técnica. Elegancia y precisión."]];
+function verSecta(i){const x=SECTAS[i];secImg.style.opacity=0;setTimeout(()=>{secImg.src="img/pre/s-"+x[0]+".png";secImg.style.opacity=1},200);
+secNom.textContent=x[1];secRol.textContent=x[2];secTxt.textContent=x[3];
+document.querySelectorAll('#secTabs button').forEach((b,j)=>b.classList.toggle('act',j==i))}
+secTabs.innerHTML=SECTAS.map((x,i)=>`<button onclick="verSecta(${i})">${x[1]}</button>`).join("");verSecta(0);
+SECTAS.forEach(x=>{new Image().src="img/pre/s-"+x[0]+".png"});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')}),{threshold:.15});
+document.querySelectorAll('.revela,section .rejilla,.form').forEach(e=>{e.classList.add('revela');io.observe(e)});
+</script>
+</body>
+</html>
