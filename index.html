@@ -198,6 +198,17 @@ footer{padding:40px 20px 26px}.fcols{display:flex;justify-content:center;gap:34p
 #okT{position:fixed;inset:0;z-index:49;display:grid;place-items:center;font:400 54px "Kaushan Script";color:#ffd76a;text-shadow:0 0 20px #ff5a14;opacity:0;transition:opacity .8s;pointer-events:none}
 #t-pre .gbtn{letter-spacing:.15em}
 
+
+/* aparición brusca + salida lenta cada 15 s */
+.brush{animation:golpe 15s .3s infinite both!important}
+.brush.r{animation-delay:.5s!important}
+@keyframes golpe{0%{opacity:0;scale:1.6;filter:blur(8px) brightness(2)}2%{opacity:1;scale:.96;filter:none}3%{scale:1}25%{opacity:1;filter:none}65%{opacity:0;filter:blur(6px)}100%{opacity:0}}
+#crono{font-variant-numeric:tabular-nums;color:#fff}
+.secta{perspective:1600px}
+.secta.hout{animation:hout .45s ease-in forwards}.secta.hin{animation:hin .55s ease-out}
+@keyframes hout{to{transform:rotateY(-90deg);opacity:.3}}
+@keyframes hin{from{transform:rotateY(90deg);opacity:.3}to{transform:none;opacity:1}}
+.secta{transform-origin:left center;backface-visibility:hidden}
 /* ===== CELULAR ===== */
 @media(max-width:800px){
 .nav{height:56px}.nav .in{width:100%;padding:0 10px;box-sizing:border-box}
@@ -232,7 +243,7 @@ footer{padding:40px 20px 26px}.fcols{display:flex;justify-content:center;gap:34p
  <canvas class="embers" id="emb"></canvas>
  <div class="brush l">Ángeles</div>
  <div class="brush r">Demonios</div>
- <div class="ribbon">Nuevo servidor · 10 escuelas · Economía justa · <em>Próximamente</em></div>
+ <div class="ribbon">Empieza en <span id="crono">264:00:00</span> hrs</div>
  <div class="btns">
   <a class="vb" href="#recarga">Recarga</a>
   <a class="bb" href="#pre"><b>Pre-registro</b><small>PREMIOS ANTICIPADOS</small></a>
@@ -460,7 +471,7 @@ const SECTAS=[["tianshan","Tianshan","Asesino · Control","Golpes veloces desde 
 ["murong","Murong","Espadachín · Reflejo","Devuelve al rival su propia técnica. Elegancia y precisión."]];
 const SM={tianshan:'Tianshan',shaolin:'Shaolin',mingjiao:'Ming',gaibang:'Mendigos',wudang:'Wudang',emei:'Emei',xingxiu:'Xingxiu',tianlong:'Tianlong',xiaoyao:'Xiaoyao',murong:'Murong'};
 function verS(el){const k=Object.keys(SM).find(k=>SM[k]==el.querySelector('b').textContent);const x=SECTAS.find(a=>a[0]==k)||SECTAS.find(a=>a[0].startsWith(k.slice(0,4)));if(!x)return;
- document.querySelectorAll('.sch').forEach(e=>e.classList.toggle('on',e==el));sImg.style.opacity=0;setTimeout(()=>{sImg.src='img/pre/s-'+x[0]+'.png';sImg.style.opacity=1},200);sNom.textContent=x[1];sRol.textContent=x[2];sTxt.textContent=x[3]}
+ document.querySelectorAll('.sch').forEach(e=>e.classList.toggle('on',e==el));const B=sImg.parentNode;B.classList.remove('hin');B.classList.add('hout');setTimeout(()=>{sImg.src='img/pre/s-'+x[0]+'.png';sNom.textContent=x[1];sRol.textContent=x[2];sTxt.textContent=x[3];B.classList.remove('hout');B.classList.add('hin')},450);clearTimeout(window._lib);window._lib=setTimeout(()=>{const L=[...document.querySelectorAll('.sch')];verS(L[(L.indexOf(el)+1)%L.length])},6000)}
 verS(document.querySelector('.sch'));
 const SL=[['img/pre/hero.jpg','⚔ Pre-registro abierto: premios para los primeros 100','#pre'],['img/pre/shot2.jpg','10 escuelas legendarias te esperan','#escuelas'],['img/pre/shot3.jpg','Economía justa: lingotes solo por recarga','#datos/economia'],['img/pre/shot4.jpg','Cine: mira las películas del mundo','#cine']];let si=0;
 sldD.innerHTML=SL.map((_,i)=>`<i onclick="event.stopPropagation();verSl(${i})"></i>`).join('');
@@ -569,4 +580,6 @@ function cortarVentana(){window.cortando=true;setTimeout(sonCorte,500);
   box.style.visibility='hidden';okT.style.opacity=1},900);
  setTimeout(()=>{sl.remove();sw.remove();cerrarT();box.style.visibility='';window.cortando=false},2300);
  setTimeout(()=>okT.style.opacity=0,3300)}
-</script></body></html>
+</script><script>(()=>{const F=new Date('2026-12-23T20:45:00Z'),e=document.getElementById('crono'),z=n=>String(n).padStart(2,'0');
+function t(){let s=Math.max(0,Math.floor((F-Date.now())/1000));e.textContent=z(Math.floor(s/3600))+':'+z(Math.floor(s/60)%60)+':'+z(s%60)}t();setInterval(t,1000)})()</script>
+</body></html>
