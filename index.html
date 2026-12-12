@@ -187,6 +187,15 @@ footer{padding:40px 20px 26px}.fcols{display:flex;justify-content:center;gap:34p
 .vb[href="#recarga"],.chest,.bb[onclick],
 .pg#t-datos,.pg#t-recarga{display:none!important}
 #noticias{padding-top:40px}#escuelas{margin-top:0!important}
+
+/* ===== FUEGO + ESPADA en Pre-registro ===== */
+#fuego{position:fixed;inset:0;width:100%;height:100%;z-index:46;pointer-events:none;filter:url(#ondas);display:none}
+.pane.fz .pbox{border-color:#ffb347;animation:glow 1.2s infinite alternate;box-shadow:0 0 15px rgba(255,90,20,.6),0 0 40px rgba(255,90,20,.3),inset 0 0 30px rgba(255,90,20,.25)}
+@keyframes glow{to{box-shadow:0 0 22px rgba(255,110,30,.6),0 0 55px rgba(255,60,10,.35),inset 0 0 30px rgba(255,120,30,.2);border-color:#e6b04a}}
+.mitad{position:fixed;z-index:47;margin:0!important;pointer-events:none;transition:transform 1.1s cubic-bezier(.5,0,.8,.4),opacity 1.1s}
+.slash{position:fixed;z-index:48;height:4px;width:0;background:linear-gradient(90deg,transparent,#fff,#ffe9a8,transparent);box-shadow:0 0 20px #fff,0 0 40px #ffb347;pointer-events:none}
+#okT{position:fixed;inset:0;z-index:49;display:grid;place-items:center;font:400 54px "Kaushan Script";color:#ffd76a;text-shadow:0 0 20px #ff5a14;opacity:0;transition:opacity .8s;pointer-events:none}
+#t-pre .gbtn{letter-spacing:.15em}
 </style></head><body>
 <div class="nav"><div class="in">
  <a class="logo" href="#"><b style="font-family:'Kaushan Script';white-space:nowrap;font-size:26px">Ángeles y Demonios</b></a>
@@ -277,7 +286,7 @@ footer{padding:40px 20px 26px}.fcols{display:flex;justify-content:center;gap:34p
   <div class="g2" style="margin-top:20px">
    <div class="frm"><h3>Reserva tu premio</h3>
     <input id="pNom" placeholder="Nombre o apodo"><input id="pCor" type="email" placeholder="Correo"><input id="pWsp" placeholder="WhatsApp (opcional)">
-    <button class="gbtn" onclick="preReg()">🎁 Pre-registrarme</button>
+    <button class="gbtn" onclick="preReg()">PRE-REGISTRARME</button>
     <div class="msg" id="pMsg"></div>
     <p class="av">Recibirás tu código de premio por correo el día de apertura. Una inscripción por correo.</p>
     <div id="pComp" style="display:none"><p class="av" style="color:#ffd76a">Comparte tu enlace con tus amigos:</p><div class="comp" id="botComp"></div></div>
@@ -391,6 +400,8 @@ footer{padding:40px 20px 26px}.fcols{display:flex;justify-content:center;gap:34p
  </div>
 
 </div></div>
+<svg width="0" height="0" style="position:absolute"><filter id="ondas"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.045" numOctaves="2" seed="3"><animate attributeName="seed" values="1;2;3;4;5;6;7;8" dur="0.8s" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" scale="22"/></filter></svg>
+<canvas id="fuego"></canvas><div id="okT">¡Premio reservado!</div>
 <footer>
  <div class="fcols"><a href="#"><i>💬</i>Grupo WhatsApp</a><a href="#"><i>👥</i>Facebook</a><a href="#"><i>♪</i>TikTok</a><a href="#"><i>🎮</i>Discord</a><a href="#"><i>▶</i>YouTube</a></div>
  © 2026 Ángeles y Demonios · Servidor de Tian Long Ba Bu<br>Juega con moderación. Evita jugar demasiadas horas seguidas.</footer>
@@ -490,8 +501,49 @@ async function preReg(){const nom=pNom.value.trim(),cor=pCor.value.trim();
  const d={nombre:nom,correo:cor,whatsapp:pWsp.value.trim(),ref:rq||""};
  if(API_REG){try{await fetch(API_REG,{method:"POST",mode:"no-cors",body:JSON.stringify(d)})}catch(e){}}
  pMsg.style.color="#7ad38d";pMsg.textContent=API_REG?"✔ ¡Listo! Tu premio está reservado.":"✔ Formulario listo (falta conectar al servidor).";pMsg.style.display="block";
- compartir("botComp",URL_SITIO+"?ref="+encodeURIComponent(cor.split("@")[0])+"#pre");pComp.style.display="block"}
+ compartir("botComp",URL_SITIO+"?ref="+encodeURIComponent(cor.split("@")[0])+"#pre");pComp.style.display="block";cortarVentana()}
 function tic(){const d=APERTURA-new Date();if(d<=0){document.querySelector('.crono').style.display='none';return}
  const z=x=>String(Math.floor(x)).padStart(2,"0");cd.textContent=z(d/864e5);ch.textContent=z(d/36e5%24);cm.textContent=z(d/6e4%60);cs.textContent=z(d/1e3%60);setTimeout(tic,1000)}
 tic();ruta();
+
+// ===== FUEGO en los bordes de Pre-registro =====
+const FX=fuego.getContext('2d');let FP=[],fOn=false;
+function fRs(){fuego.width=innerWidth;fuego.height=innerHeight}fRs();addEventListener('resize',fRs);
+function fPunto(R){const w=R.width,hh=R.height,per=2*(w+hh);let d=Math.random()*per;
+ if(d<w)return[R.left+d,R.top,1.3];d-=w;if(d<hh)return[R.right,R.top+d,.8];d-=hh;if(d<w)return[R.right-d,R.bottom,.5];d-=w;return[R.left,R.bottom-d,.8]}
+function fCol(l){if(l>.75)return[240,190-(1-l)*150,60];if(l>.45)return[255,140-(.75-l)*250,20];if(l>.2)return[200-(.45-l)*300,40,10];return[60,30,25]}
+(function fl(){const act=pane.classList.contains('on')&&document.getElementById('t-pre').classList.contains('on');
+ fOn=act&&!window.cortando;pane.classList.toggle('fz',act);fuego.style.display=(act||FP.length)?'block':'none';
+ FX.clearRect(0,0,fuego.width,fuego.height);
+ if(fOn){const R=document.querySelector('.pbox').getBoundingClientRect();
+  for(let i=0;i<55;i++){const[a,b,k]=fPunto(R);FP.push({x:a+(Math.random()-.5)*6,y:b,vx:(Math.random()-.5)*.5,vy:-(Math.random()*2.2+1)*k,r:Math.random()*9+5,l:1,dl:Math.random()*.02+.018,s:Math.random()*6})}
+  if(Math.random()<.5){const[a,b]=fPunto(R);FP.push({x:a,y:b,vx:(Math.random()-.5)*2,vy:-Math.random()*4-2,r:1.6,l:1,dl:.012,s:0})}}
+ FP=FP.filter(p=>p.l>0);
+ for(const p of FP){p.s+=.15;p.x+=p.vx+Math.sin(p.s+p.y*.05)*.7;p.y+=p.vy;p.vy*=1.01;p.l-=p.dl;
+  const[r,g,b]=fCol(p.l),rad=p.r*(p.l>.3?(.6+p.l*.6):1.4),al=p.l>.2?p.l*.3:p.l*.5;
+  FX.globalCompositeOperation=p.l>.2?'lighter':'source-over';
+  const gr=FX.createRadialGradient(p.x,p.y,0,p.x,p.y,rad);gr.addColorStop(0,`rgba(${r|0},${g|0},${b|0},${al})`);gr.addColorStop(1,`rgba(${r|0},${g|0},${b|0},0)`);
+  FX.fillStyle=gr;FX.beginPath();FX.arc(p.x,p.y,rad,0,7);FX.fill()}
+ requestAnimationFrame(fl)})();
+// ===== sonido de corte =====
+function sonCorte(){try{const A=new(window.AudioContext||webkitAudioContext)(),t=A.currentTime;
+ const n=A.createBuffer(1,A.sampleRate*.6,A.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ const s=A.createBufferSource();s.buffer=n;const bp=A.createBiquadFilter();bp.type='bandpass';bp.Q.value=4;bp.frequency.setValueAtTime(800,t);bp.frequency.exponentialRampToValueAtTime(7000,t+.18);
+ const g=A.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.9,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+.35);s.connect(bp).connect(g).connect(A.destination);s.start(t);
+ const o=A.createOscillator(),g2=A.createGain();o.type='triangle';o.frequency.setValueAtTime(2600,t+.12);o.frequency.exponentialRampToValueAtTime(1800,t+1.2);
+ g2.gain.setValueAtTime(0,t+.12);g2.gain.linearRampToValueAtTime(.18,t+.14);g2.gain.exponentialRampToValueAtTime(.001,t+1.3);o.connect(g2).connect(A.destination);o.start(t+.12);o.stop(t+1.4)}catch(e){}}
+// ===== espada que corta la ventana =====
+function cortarVentana(){window.cortando=true;setTimeout(sonCorte,500);
+ const box=document.querySelector('.pbox'),R=box.getBoundingClientRect(),cx=R.left+R.width/2,cy=R.top+R.height/2,L=Math.hypot(R.width,R.height)+200;
+ const sl=document.createElement('div');sl.className='slash';sl.style.left=cx+'px';sl.style.top=cy+'px';sl.style.transform='translate(-50%,-50%) rotate(-40deg)';document.body.appendChild(sl);
+ sl.animate([{width:'0px'},{width:L+'px',opacity:1},{width:L+'px',opacity:0}],{duration:1300,easing:'cubic-bezier(.2,.7,.3,1)',fill:'forwards'});
+ const sw=document.createElement('div');sw.innerHTML='<svg width="420" height="60" viewBox="0 0 420 60"><defs><linearGradient id="hj" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#cfd8e6"/><stop offset="1" stop-color="#7a8698"/></linearGradient></defs><path d="M120 24 L400 28 L418 30 L400 32 L120 36Z" fill="url(#hj)" stroke="#fff" stroke-width=".5"/><rect x="104" y="10" width="14" height="40" rx="3" fill="#e6b04a" stroke="#6a3a10"/><rect x="20" y="25" width="86" height="10" rx="4" fill="#5a0b10" stroke="#e6b04a"/><circle cx="16" cy="30" r="9" fill="#e6b04a" stroke="#6a3a10"/></svg>';
+ sw.style.cssText=`position:fixed;z-index:48;left:${cx}px;top:${cy}px;pointer-events:none;filter:drop-shadow(0 0 12px #fff)`;document.body.appendChild(sw);
+ sw.animate([{transform:'translate(-50%,-50%) translate(-450px,380px) rotate(-40deg)',opacity:0},{opacity:1,offset:.2},{transform:'translate(-50%,-50%) translate(450px,-380px) rotate(-40deg)',opacity:0}],{duration:1400,easing:'cubic-bezier(.45,0,.35,1)',fill:'forwards'});
+ setTimeout(()=>{[['polygon(0 0,100% 0,100% 8%,0 92%)','translate(-40px,-140px) rotate(-12deg)'],['polygon(0 92%,100% 8%,100% 100%,0 100%)','translate(40px,180px) rotate(10deg)']].forEach(([c,t])=>{
+   const m=box.cloneNode(true);m.classList.add('mitad');m.style.cssText+=`;left:${R.left}px;top:${R.top}px;width:${R.width}px;height:${R.height}px;clip-path:${c}`;document.body.appendChild(m);
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{m.style.transform=t;m.style.opacity=0}));setTimeout(()=>m.remove(),1300)});
+  box.style.visibility='hidden';okT.style.opacity=1},900);
+ setTimeout(()=>{sl.remove();sw.remove();cerrarT();box.style.visibility='';window.cortando=false},2300);
+ setTimeout(()=>okT.style.opacity=0,3300)}
 </script></body></html>
