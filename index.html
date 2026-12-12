@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ángeles y Demonios · Sitio oficial</title>
+<meta name="description" content="¡Pre-registro abierto! Regístrate antes de la apertura de Ángeles y Demonios y gana montura y gemas gratis."><meta property="og:type" content="website"><meta property="og:site_name" content="Ángeles y Demonios"><meta property="og:url" content="https://angeles-y-demonios-production.up.railway.app/"><meta property="og:title" content="⚔️ Ángeles y Demonios — ¡Pre-registro abierto!"><meta property="og:description" content="Regístrate antes de la apertura y gana premios exclusivos: montura y gemas. ¡Los primeros 100 reciben premio épico!"><meta property="og:image" content="https://angeles-y-demonios-production.up.railway.app/img/pre/og-imagen.jpg"><meta property="og:image:secure_url" content="https://angeles-y-demonios-production.up.railway.app/img/pre/og-imagen.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://angeles-y-demonios-production.up.railway.app/img/pre/og-imagen.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Ma+Shan+Zheng&family=Zhi+Mang+Xing&family=Cinzel:wght@700;900&family=Noto+Serif+SC:wght@600;900&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}a{color:inherit;text-decoration:none}ul{list-style:none}
@@ -133,10 +134,63 @@ footer{padding:40px 20px 26px}.fcols{display:flex;justify-content:center;gap:34p
 .fcols a{display:flex;flex-direction:column;align-items:center;gap:6px;color:#c8b8a0;text-decoration:none;font-size:13px}.fcols a i{font-style:normal;font-size:26px;width:58px;height:58px;display:grid;place-items:center;border:1px solid #6a3a18;border-radius:50%;background:#140405}
 .fcols a:hover i{border-color:#ffd76a;box-shadow:0 0 14px rgba(255,180,60,.4)}
 @media(max-width:800px){.secta,.guia,.galg{grid-template-columns:1fr}}
+
+/* ===== PESTAÑAS (ventanas dentro de la página principal) ===== */
+.nav li a.act{color:#ffd884;text-shadow:0 0 12px rgba(255,180,80,.6)}
+.pane{position:fixed;top:70px;left:0;right:0;bottom:0;z-index:45;display:none;overflow:auto;background:rgba(6,2,3,.78);backdrop-filter:blur(4px)}
+.pane.on{display:block;animation:pIn .25s}
+@keyframes pIn{from{opacity:0}to{opacity:1}}
+.pbox{position:relative;width:1100px;max-width:94%;margin:30px auto 40px;background:linear-gradient(#1c0607,#0c0304);border:2px solid #e6b04a;outline:1px solid #6a3a10;outline-offset:4px;box-shadow:0 0 50px rgba(255,90,40,.3);padding:26px 34px 34px}
+.pclose{position:absolute;right:14px;top:8px;font-size:26px;color:#e6b04a;cursor:pointer}
+.pclose:hover{color:#fff}
+.pt{text-align:center;margin-bottom:6px}.pt b{display:block;font:400 44px "Kaushan Script";color:#ffd76a;text-shadow:0 0 18px rgba(255,120,40,.5)}.pt small{font:700 12px Cinzel;letter-spacing:.45em;color:#a8843a}
+.ptabs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:16px 0 22px;border-bottom:1px solid #6a3a10}
+.ptabs a{padding:9px 20px;font:700 15px "Noto Serif SC";color:#b8a48a;cursor:pointer;border-bottom:2px solid transparent}
+.ptabs a.on,.ptabs a:hover{color:#ffd884;border-bottom-color:#e6b04a}
+.pg{display:none}.pg.on{display:block}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{background:rgba(30,8,10,.85);border:1px solid #6a3a10;padding:20px;text-align:center}
+.card .ic{font-size:34px}.card h4{font:400 24px "Kaushan Script";color:#ffd76a;margin:6px 0}.card p{color:#d8c8b0;font-size:13px;line-height:1.7}
+.card.top{border-color:#e6b04a;box-shadow:0 0 24px rgba(255,170,60,.25)}
+.cupo{margin-top:6px;font-size:12px;color:#e04a4a;font-weight:700}
+.frm{background:rgba(30,8,10,.85);border:1px solid #6a3a10;padding:22px}
+.frm h3{font:400 26px "Kaushan Script";color:#ffd76a;margin-bottom:12px}
+.frm input{width:100%;padding:11px 12px;margin-bottom:10px;background:#120304;border:1px solid #6a3a10;color:#f2e6d8;font-size:14px}
+.frm input:focus{outline:none;border-color:#e6b04a}
+.gbtn{display:inline-block;width:100%;padding:12px;border:0;cursor:pointer;text-align:center;background:linear-gradient(#ffcf6a,#c4741e);color:#2a0800;font:700 15px "Noto Sans"}
+.gbtn:hover{filter:brightness(1.1)}
+.av{font-size:12px;color:#9a8a74;margin-top:8px;line-height:1.6}
+.msg{display:none;margin-top:10px;font-size:13px;color:#7ad38d}
+.crono{display:flex;gap:10px;justify-content:center;margin:12px 0 4px}
+.crono div{min-width:70px;padding:8px 4px;text-align:center;background:linear-gradient(#3a0a0e,#160406);border:1px solid #e6b04a}
+.crono b{display:block;font:900 30px Cinzel;color:#ffd76a;line-height:1}.crono span{font-size:10px;color:#b8a48a;letter-spacing:.1em}
+.barra{height:12px;background:#120304;border:1px solid #6a3a10;margin:10px 0;overflow:hidden}.barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c4741e,#ffd76a);transition:width 1s}
+.metas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:12px;color:#9a8a74;text-align:center}.metas .ok{color:#ffd76a}
+.comp{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.comp a{flex:1;min-width:100px;text-align:center;padding:9px;font-weight:700;font-size:13px;color:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+.tbl th{background:#3a0a0e;color:#ffd884;padding:8px;border:1px solid #6a3a10}.tbl td{padding:8px;border:1px solid #3a1a10;color:#d8c8b0;text-align:center}
+.pasos li{display:flex;gap:12px;margin-bottom:14px;color:#d8c8b0}.pasos .n{flex:none;width:30px;height:30px;border-radius:50%;background:#b0201e;display:grid;place-items:center;color:#fff;font-weight:700}
+/* centro de datos dentro de la pestaña */
+.dt .title_top{text-align:center;padding-bottom:10px;border-bottom:1px dashed #6a3a10;margin-bottom:8px}.dt .title_top h2{font:400 32px "Kaushan Script";color:#ffd76a}.dt .top_sub{font-size:12px;color:#8e7b60}
+.dt h3{margin:22px 0 8px;padding:6px 12px;font:700 16px "Noto Serif SC";color:#fff;background:linear-gradient(90deg,#5a0b10,transparent);border-left:4px solid #e6b04a}
+.dt p{margin:6px 0;color:#d8c8b0;line-height:1.8}.dt em{font-style:normal;color:#ffb36a;font-weight:700}
+.dt table{width:100%;border-collapse:collapse;margin:10px 0;font-size:12.5px;display:block;overflow-x:auto}
+.dt th{background:#3a0a0e;color:#ffd884;padding:7px 6px;border:1px solid #6a3a10;white-space:nowrap}.dt td{padding:6px;border:1px solid #3a1a10;text-align:center;color:#e2d4bc}
+.dt tr.grp td{background:#2a0a08;color:#ffd76a;font-weight:700;text-align:left}
+.dt .tip{background:rgba(90,40,10,.25);border-left:4px solid #e6b04a;padding:10px 14px;margin:12px 0;font-size:13px;color:#e2d4bc}
+.dt .ok{color:#7ad38d;font-weight:700}.dt .mid{color:#ffb36a;font-weight:700}.dt .bad{color:#ff6a6a;font-weight:700}
+.dt .page{display:none}.dt .page.on{display:block}
+@media(max-width:800px){.g3,.g4,.g2{grid-template-columns:1fr}.pbox{padding:20px 16px}.metas{grid-template-columns:1fr 1fr}}
+
+/* ===== OCULTO (no se usa por ahora; quitar esta parte para mostrarlo) ===== */
+#noticias>.wrap>.head:first-child,.newsrow,.data,#guia,#cine,#galeria,.side,.fcols,
+.vb[href="#recarga"],.chest,.bb[onclick],
+.pg#t-datos,.pg#t-recarga{display:none!important}
+#noticias{padding-top:40px}#escuelas{margin-top:0!important}
 </style></head><body>
 <div class="nav"><div class="in">
  <a class="logo" href="#"><b style="font-family:'Kaushan Script';white-space:nowrap;font-size:26px">Ángeles y Demonios</b></a>
- <ul><li><a href="#">Inicio</a></li><li><a href="prerregistro.html" style="color:#ffd76a;font-weight:700">⚔ Pre-registro</a></li><li><a href="#noticias">Noticias</a></li><li><a href="datos.html">Centro de datos</a></li><li><a href="#cine">Cine</a></li><li><a href="#escuelas">Escuelas</a></li><li><a href="#galeria">Galería ▾</a><div class="dd"><a href="#galeria" onclick="galT(0)">Arte del juego</a><a href="#galeria" onclick="galT(1)">Música y videos</a><a href="#galeria" onclick="galT(2)">Creaciones de jugadores</a></div></li><li><a href="#">Recarga</a></li><li><a href="#">Soporte ▾</a><div class="dd"><a href="#cuenta">Cambiar mis datos</a><a href="#">Seguridad de la cuenta</a><a href="datos.html">Problemas del juego</a><a href="#">Soporte en línea (WhatsApp)</a><a href="#">Reportar un error</a></div></li></ul>
+ <ul><li><a href="#">Inicio</a></li><li><a href="#pre" style="color:#ffd76a;font-weight:700">⚔ Pre-registro</a></li><li><a href="#escuelas">Las 10 escuelas</a></li><li><a href="#cuenta">Mi cuenta</a></li></ul>
  <div class="music off" id="mus" title="Sonido">♫</div>
 </div></div>
 
@@ -148,12 +202,12 @@ footer{padding:40px 20px 26px}.fcols{display:flex;justify-content:center;gap:34p
  <div class="brush r">Demonios</div>
  <div class="ribbon">Nuevo servidor · 10 escuelas · Economía justa · <em>Próximamente</em></div>
  <div class="btns">
-  <a class="vb" href="prerregistro.html">Registro</a><a class="vb" href="#">Recarga</a>
-  <a class="bb" href="prerregistro.html"><b>Pre-registro</b><small>PREMIOS ANTICIPADOS</small></a>
+  <a class="vb" href="#cuenta">Registro</a><a class="vb" href="#recarga">Recarga</a>
+  <a class="bb" href="#pre"><b>Pre-registro</b><small>PREMIOS ANTICIPADOS</small></a>
   <a class="bb" href="#" onclick="modal.classList.add('on');return false"><b>Regalo</b><small>PAQUETE DE REGALO</small></a>
-  <a class="chest" href="prerregistro.html"><img src="img/cofre.png" alt=""><b>Beneficios</b></a>
+  <a class="chest" href="#pre"><img src="img/cofre.png" alt=""><b>Beneficios</b></a>
  </div>
- <a class="down" href="#noticias">︾</a>
+ <a class="down" href="#escuelas">︾</a>
 </section>
 
 <div class="side" id="side"><h4>Comunidad</h4>
@@ -172,18 +226,18 @@ footer{padding:40px 20px 26px}.fcols{display:flex;justify-content:center;gap:34p
   <div class="sch" onclick="verS(this)"><b>Shaolin</b></div><div class="sch" onclick="verS(this)"><b>Ming</b></div><div class="sch" onclick="verS(this)"><b>Mendigos</b></div><div class="sch" onclick="verS(this)"><b>Wudang</b></div><div class="sch" onclick="verS(this)"><b>Emei</b></div>
   <div class="sch" onclick="verS(this)"><b>Xingxiu</b></div><div class="sch" onclick="verS(this)"><b>Tianlong</b></div><div class="sch" onclick="verS(this)"><b>Tianshan</b></div><div class="sch" onclick="verS(this)"><b>Xiaoyao</b></div><div class="sch" onclick="verS(this)"><b>Murong</b></div>
  </div>
- <div class="secta"><img id="sImg" alt=""><div><div class="rol" id="sRol"></div><h3 id="sNom"></h3><p id="sTxt"></p><a class="ok" href="prerregistro.html" style="display:inline-block;padding:10px 26px;background:linear-gradient(#ffcf6a,#c4741e);color:#2a0800;font-weight:700;text-decoration:none">Pre-registrarme</a></div></div>
- <div class="data"><a href="datos.html#gemas">Gemas<small>Valores nv1–9</small></a><a href="datos.html#fusion">Fusión<small>Probabilidades y costos</small></a><a href="datos.html#mejora">Mejora<small>+1 a +99</small></a><a href="datos.html#economia">Economía<small>Reglas del servidor</small></a></div>
+ <div class="secta"><img id="sImg" alt=""><div><div class="rol" id="sRol"></div><h3 id="sNom"></h3><p id="sTxt"></p><a class="ok" href="#pre" style="display:inline-block;padding:10px 26px;background:linear-gradient(#ffcf6a,#c4741e);color:#2a0800;font-weight:700;text-decoration:none">Pre-registrarme</a></div></div>
+ <div class="data"><a href="#datos/gemas">Gemas<small>Valores nv1–9</small></a><a href="#datos/fusion">Fusión<small>Probabilidades y costos</small></a><a href="#datos/mejora">Mejora<small>+1 a +99</small></a><a href="#datos/economia">Economía<small>Reglas del servidor</small></a></div>
 </div></section>
 <section class="sec" id="guia"><div class="wrap">
  <div class="head"><b>Guía del juego</b><small>CENTRO DE DATOS</small></div>
  <div class="guia">
-  <div><h4>Guía para nuevos</h4><a href="prerregistro.html">Crear cuenta</a><a class="pr">Requisitos de PC</a><a class="pr">Controles</a><a href="#escuelas">Elegir escuela</a><a class="pr">Primeras misiones</a></div>
+  <div><h4>Guía para nuevos</h4><a href="#pre">Crear cuenta</a><a class="pr">Requisitos de PC</a><a class="pr">Controles</a><a href="#escuelas">Elegir escuela</a><a class="pr">Primeras misiones</a></div>
   <div><h4>Para expertos</h4><a class="pr">Misiones de escuela</a><a class="pr">Mazmorras diarias</a><a class="pr">Comercio</a><a class="pr">Mapas del tesoro</a><a class="pr">Misiones de clan</a></div>
-  <div><h4>Mejorar tu personaje</h4><a href="datos.html#gemas">Gemas</a><a href="datos.html#fusion">Fusión de gemas</a><a href="datos.html#mejora">Mejora +1 a +99</a><a href="datos.html#monturas">Monturas</a><a class="pr">Mascotas</a></div>
-  <div><h4>Economía justa</h4><a href="datos.html#economia">Reglas del servidor</a><a href="datos.html#economia">Monedas</a><a href="datos.html#economia">Comercio entre jugadores</a></div>
+  <div><h4>Mejorar tu personaje</h4><a href="#datos/gemas">Gemas</a><a href="#datos/fusion">Fusión de gemas</a><a href="#datos/mejora">Mejora +1 a +99</a><a href="#datos/monturas">Monturas</a><a class="pr">Mascotas</a></div>
+  <div><h4>Economía justa</h4><a href="#datos/economia">Reglas del servidor</a><a href="#datos/economia">Monedas</a><a href="#datos/economia">Comercio entre jugadores</a></div>
   <div><h4>Vida y oficios</h4><a class="pr">Pesca</a><a class="pr">Minería</a><a class="pr">Herbolaria</a><a class="pr">Cultivo</a><a class="pr">Cocina y medicina</a></div>
-  <div><h4>Eventos</h4><a href="prerregistro.html">Pre-registro con premios</a><a class="pr">Batallas de clanes</a><a class="pr">Torneo PvP</a></div>
+  <div><h4>Eventos</h4><a href="#pre">Pre-registro con premios</a><a class="pr">Batallas de clanes</a><a class="pr">Torneo PvP</a></div>
  </div>
  <p style="text-align:center;color:#7a6a58;font-size:12px;margin-top:14px">Las guías en gris se publicarán pronto.</p>
 </div></section>
@@ -204,7 +258,139 @@ footer{padding:40px 20px 26px}.fcols{display:flex;justify-content:center;gap:34p
  <div class="code" id="gcode" onclick="navigator.clipboard&&navigator.clipboard.writeText(this.textContent);this.title='¡Copiado!'">ANGELES2027</div>
  <ul><li>🐎 Montura de bienvenida (7 días)</li><li>💎 3 gemas de nivel 3</li><li>📜 5 pergaminos de experiencia doble</li></ul>
  <small style="color:#9a8a74">Válido hasta el 31/01/2027 · 1 por cuenta</small><br>
- <a class="ok" href="prerregistro.html">Pre-registrarme y ganar más</a></div></div>
+ <a class="ok" href="#pre">Pre-registrarme y ganar más</a></div></div>
+
+<!-- ===== PESTAÑAS: se abren encima de la página principal, sin salir de ella ===== -->
+<div class="pane" id="pane" onclick="if(event.target==this)cerrarT()"><div class="pbox">
+ <span class="pclose" onclick="cerrarT()" title="Cerrar">✕</span>
+
+ <div class="pg" id="t-pre">
+  <div class="pt"><b>Pre-registro</b><small>PREMIOS ANTES DE LA APERTURA</small></div>
+  <div class="crono"><div><b id="cd">00</b><span>DÍAS</span></div><div><b id="ch">00</b><span>HORAS</span></div><div><b id="cm">00</b><span>MIN</span></div><div><b id="cs">00</b><span>SEG</span></div></div>
+  <p class="av" style="text-align:center;margin-bottom:18px">Faltan para la apertura del servidor</p>
+  <div class="g3">
+   <div class="card top"><div class="ic">🐉</div><h4>Primeros 100</h4><p>Montura épica + 10 gemas nv3 + título "Fundador"</p><div class="cupo" id="cupo1"></div></div>
+   <div class="card"><div class="ic">💎</div><h4>Del 101 al 1.000</h4><p>Montura rara + 5 gemas nv2</p><div class="cupo" id="cupo2"></div></div>
+   <div class="card"><div class="ic">🎁</div><h4>Todos los demás</h4><p>Paquete de bienvenida</p><div class="cupo">Sin límite</div></div>
+  </div>
+  <p class="av" style="text-align:center">Los premios son objetos. Los lingotes solo se obtienen por recarga.</p>
+  <div class="g2" style="margin-top:20px">
+   <div class="frm"><h3>Reserva tu premio</h3>
+    <input id="pNom" placeholder="Nombre o apodo"><input id="pCor" type="email" placeholder="Correo"><input id="pWsp" placeholder="WhatsApp (opcional)">
+    <button class="gbtn" onclick="preReg()">🎁 Pre-registrarme</button>
+    <div class="msg" id="pMsg"></div>
+    <p class="av">Recibirás tu código de premio por correo el día de apertura. Una inscripción por correo.</p>
+    <div id="pComp" style="display:none"><p class="av" style="color:#ffd76a">Comparte tu enlace con tus amigos:</p><div class="comp" id="botComp"></div></div>
+   </div>
+   <div class="frm"><h3>Metas de la comunidad</h3>
+    <p style="color:#d8c8b0"><b class="nreg">0</b> guerreros pre-registrados</p>
+    <div class="barra"><i id="barra"></i></div><div class="metas" id="metas"></div>
+    <p class="av">Cada meta alcanzada desbloquea un premio para TODOS los pre-registrados.</p>
+    <h3 style="margin-top:16px">Compártelo</h3><div class="comp" id="botComp2"></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="pg" id="t-datos">
+  <div class="pt"><b>Centro de datos</b><small>DATOS DEL SERVIDOR</small></div>
+  <div class="ptabs" id="dtabs"><a data-d="gemas">Gemas</a><a data-d="fusion">Fusión</a><a data-d="mejora">Mejora</a><a data-d="monturas">Monturas</a><a data-d="economia">Economía</a></div>
+  <div class="dt">
+  <div class="page" id="p-gemas">
+   <div class="title_top"><h2>Gemas</h2><div class="top_sub">Fuente: datos del servidor · Actualizado 12/12/2026</div></div>
+   <div class="news_text">
+    <h3>Tipos de gema y valores por nivel</h3>
+    <p>Las gemas se engastan en los huecos del equipo y suman atributos. Hay <em>9 niveles</em>: cuanto más alto el nivel, mayor el atributo.</p>
+    <table><tr><th>Gema</th><th>Efecto</th><th>Nv1</th><th>Nv2</th><th>Nv3</th><th>Nv4</th><th>Nv5</th><th>Nv6</th><th>Nv7</th><th>Nv8</th><th>Nv9</th></tr><tr class="grp"><td colspan="11">Ataque</td></tr><tr><td><b>Ojo de Tigre</b></td><td>Ataque externo</td><td>127</td><td>249</td><td>364</td><td>738</td><td>1,332</td><td>1,997</td><td>2,596</td><td>3,198</td><td>13,315</td></tr><tr><td><b>Ojo de Gato</b></td><td>Ataque interno</td><td>127</td><td>249</td><td>364</td><td>738</td><td>1,332</td><td>1,997</td><td>2,596</td><td>3,198</td><td>13,315</td></tr><tr><td><b>Jade Púrpura</b></td><td>Precisión</td><td>142</td><td>277</td><td>406</td><td>821</td><td>1,483</td><td>2,223</td><td>2,889</td><td>3,559</td><td>5,690</td></tr><tr><td><b>Alejandrita</b></td><td>Crítico</td><td>1</td><td>2</td><td>3</td><td>5</td><td>7</td><td>11</td><td>18</td><td>25</td><td>45</td></tr><tr class="grp"><td colspan="11">Defensa</td></tr><tr><td><b>Espinela</b></td><td>Defensa externa</td><td>127</td><td>247</td><td>363</td><td>734</td><td>1,326</td><td>1,988</td><td>2,584</td><td>3,183</td><td>3,300</td></tr><tr><td><b>Granate</b></td><td>Defensa interna</td><td>127</td><td>247</td><td>363</td><td>734</td><td>1,326</td><td>1,988</td><td>2,584</td><td>3,183</td><td>3,300</td></tr><tr><td><b>Esmeralda</b></td><td>Evasión</td><td>47</td><td>92</td><td>135</td><td>273</td><td>494</td><td>741</td><td>963</td><td>1,186</td><td>2,166</td></tr><tr><td><b>Piedra de Sangre</b></td><td>Vida máxima</td><td>723</td><td>1,410</td><td>2,066</td><td>4,180</td><td>7,548</td><td>11,314</td><td>14,706</td><td>18,113</td><td>18,780</td></tr><tr class="grp"><td colspan="11">Atributos</td></tr><tr><td><b>Topacio</b></td><td>Fuerza</td><td>13</td><td>25</td><td>37</td><td>76</td><td>138</td><td>207</td><td>270</td><td>332</td><td>610</td></tr><tr><td><b>Zafiro</b></td><td>Espíritu</td><td>13</td><td>25</td><td>37</td><td>76</td><td>138</td><td>207</td><td>270</td><td>332</td><td>610</td></tr><tr><td><b>Rubí</b></td><td>Vitalidad</td><td>13</td><td>25</td><td>37</td><td>76</td><td>137</td><td>206</td><td>267</td><td>329</td><td>610</td></tr><tr><td><b>Ónix</b></td><td>Concentración</td><td>13</td><td>25</td><td>37</td><td>76</td><td>137</td><td>206</td><td>267</td><td>329</td><td>610</td></tr><tr><td><b>Peridoto</b></td><td>Agilidad</td><td>7</td><td>13</td><td>20</td><td>41</td><td>74</td><td>112</td><td>145</td><td>179</td><td>300</td></tr><tr class="grp"><td colspan="11">Elementos</td></tr><tr><td><b>Cristales (Oscuro/Hielo/Fuego/Veneno)</b></td><td>Ataque elemental</td><td>10</td><td>15</td><td>20</td><td>25</td><td>30</td><td>35</td><td>40</td><td>45</td><td>50</td></tr><tr><td><b>Cristales puros</b></td><td>Ataque elemental</td><td>12</td><td>23</td><td>33</td><td>60</td><td>120</td><td>170</td><td>230</td><td>290</td><td>520</td></tr><tr><td><b>Gemas de resistencia</b></td><td>Resistencia elemental</td><td>4</td><td>6</td><td>8</td><td>10</td><td>12</td><td>14</td><td>16</td><td>18</td><td>20</td></tr><tr><td><b>Resistencia pura</b></td><td>Resistencia elemental</td><td>5</td><td>10</td><td>20</td><td>35</td><td>50</td><td>70</td><td>90</td><td>120</td><td>220</td></tr><tr><td><b>Piedras Ming</b></td><td>Reduce resistencia enemiga</td><td>5</td><td>10</td><td>20</td><td>35</td><td>50</td><td>70</td><td>90</td><td>120</td><td>220</td></tr></table>
+    <div class="tip">Las gemas de elementos y de resistencia vienen en 4 tipos (Oscuro · Hielo · Fuego · Veneno) con los mismos valores. Las gemas <b>puras</b> suman mucho más que las normales.</div>
+    <h3>Reglas de engaste</h3>
+    <p class="ni">1. En un mismo equipo no se pueden poner dos gemas del mismo tipo.</p>
+    <p class="ni">2. El 4.º hueco se abre con la perforación extrema. Ahí <em>no se pueden poner</em> el Rubí ni la Piedra de Sangre.</p>
+    <p class="ni">3. Cada gema solo encaja en las piezas de equipo que le corresponden.</p>
+   </div></div>
+
+  <div class="page" id="p-fusion">
+   <div class="title_top"><h2>Fusión de gemas</h2><div class="top_sub">Fuente: datos del servidor · Actualizado 12/12/2026</div></div>
+   <div class="news_text">
+    <h3>Cómo fusionar</h3>
+    <p>Junta gemas iguales del mismo nivel y un símbolo de fusión para crear una gema del nivel siguiente. Cuantas más gemas pongas, más seguro es el éxito.</p>
+    <table><tr><th>Gemas que pones</th><th>Probabilidad de éxito</th></tr>
+    <tr><td>5 gemas iguales</td><td class="ok">100%</td></tr><tr><td>4 gemas iguales</td><td class="mid">75%</td></tr><tr><td>3 gemas iguales</td><td class="bad">50%</td></tr></table>
+    <h3>Símbolo y costo de cada fusión</h3>
+    <table><tr><th>Fusión</th><th>Símbolo necesario</th><th>Costo</th></tr><tr><td>Nv 1 → 2</td><td>Bajo</td><td>5 oro</td></tr><tr><td>Nv 2 → 3</td><td>Bajo</td><td>6 oro</td></tr><tr><td>Nv 3 → 4</td><td>Bajo</td><td>7 oro</td></tr><tr><td>Nv 4 → 5</td><td>Bajo</td><td>8 oro</td></tr><tr><td>Nv 5 → 6</td><td>Alto</td><td>9 oro</td></tr><tr><td>Nv 6 → 7</td><td>Alto</td><td>10 oro</td></tr><tr><td>Nv 7 → 8</td><td>Alto</td><td>11 oro</td></tr><tr><td>Nv 8 → 9</td><td>Súper</td><td>12 oro</td></tr></table>
+    <div class="tip">Cada símbolo sirve solo para su rango: <b>Bajo</b> hasta nv4, <b>Alto</b> de nv5 a nv7 y <b>Súper</b> desde nv8. El nivel máximo de gema es <b>9</b>. Deja un espacio libre en la pestaña de materiales antes de fusionar.</div>
+    <h3>Precio en la tienda de lingotes</h3>
+    <table><tr><th>Nivel de gema</th><th>Precio (lingotes)</th></tr><tr><td>Nivel 1</td><td>1</td></tr><tr><td>Nivel 3</td><td>20</td></tr><tr><td>Nivel 4</td><td>100</td></tr><tr><td>Nivel 5</td><td>500</td></tr><tr><td>Nivel 6</td><td>2.500</td></tr></table>
+   </div></div>
+
+  <div class="page" id="p-mejora">
+   <div class="title_top"><h2>Mejora de equipo</h2><div class="top_sub">Fuente: datos del servidor · Actualizado 12/12/2026</div></div>
+   <div class="news_text">
+    <h3>Probabilidad y atributos por nivel</h3>
+    <p>La mejora sube los atributos del equipo nivel a nivel, hasta <em>+99</em>. Si fallas, el equipo <em>baja un nivel</em>.</p>
+    <table><tr><th>Nivel</th><th>Éxito</th><th>Costo</th><th>Ataque / Defensa</th><th>Perforación</th></tr><tr><td>+1</td><td class="ok">78.8%</td><td>100</td><td>+10</td><td>+2</td></tr><tr><td>+2</td><td class="ok">63%</td><td>115</td><td>+15</td><td>+4</td></tr><tr><td>+3</td><td class="ok">52.5%</td><td>132</td><td>+21</td><td>+6</td></tr><tr><td>+4</td><td class="mid">47.2%</td><td>151</td><td>+30</td><td>+10</td></tr><tr><td>+5</td><td class="mid">36.8%</td><td>173</td><td>+44</td><td>+14</td></tr><tr><td>+6</td><td class="mid">31.5%</td><td>199</td><td>+70</td><td>+20</td></tr><tr><td>+7</td><td class="mid">21%</td><td>228</td><td>+93</td><td>+26</td></tr><tr><td>+8</td><td class="bad">10.5%</td><td>261</td><td>+135</td><td>+34</td></tr><tr><td>+9</td><td class="bad">10.5%</td><td>300</td><td>+195</td><td>+42</td></tr><tr><td>+10</td><td class="ok">100%</td><td>3,440</td><td>+195</td><td>+50</td></tr><tr><td>+11</td><td class="ok">84%</td><td>3,930</td><td>+195</td><td>+58</td></tr><tr><td>+12</td><td class="ok">83%</td><td>4,470</td><td>+195</td><td>+66</td></tr><tr><td>+13</td><td class="ok">81.9%</td><td>5,060</td><td>+195</td><td>+74</td></tr><tr><td>+14</td><td class="ok">80.8%</td><td>5,700</td><td>+195</td><td>+82</td></tr><tr><td>+15</td><td class="ok">79.8%</td><td>6,390</td><td>+195</td><td>+90</td></tr><tr><td>+16</td><td class="ok">78.8%</td><td>7,130</td><td>+195</td><td>+98</td></tr><tr><td>+17</td><td class="ok">77.7%</td><td>7,920</td><td>+195</td><td>+106</td></tr><tr><td>+18</td><td class="ok">76.6%</td><td>8,760</td><td>+195</td><td>+114</td></tr><tr><td>+19</td><td class="ok">57.8%</td><td>9,650</td><td>+195</td><td>+122</td></tr><tr><td>+20</td><td class="ok">56.7%</td><td>10,000</td><td>+195</td><td>+130</td></tr><tr><td>+30</td><td class="bad">10.5%</td><td>10,000</td><td>+195</td><td>+230</td></tr><tr><td>+40</td><td class="bad">4.4%</td><td>10,000</td><td>+195</td><td>+350</td></tr><tr><td>+50</td><td class="bad">4.2%</td><td>10,000</td><td>+195</td><td>+500</td></tr><tr><td>+60</td><td class="bad">4.2%</td><td>10,000</td><td>+195</td><td>+680</td></tr><tr><td>+70</td><td class="bad">3.7%</td><td>10,000</td><td>+195</td><td>+880</td></tr><tr><td>+80</td><td class="bad">2.6%</td><td>10,000</td><td>+195</td><td>+1100</td></tr><tr><td>+90</td><td class="bad">1%</td><td>10,000</td><td>+195</td><td>+1350</td></tr><tr><td>+99</td><td class="bad">1%</td><td>10,000</td><td>+195</td><td>+1620</td></tr></table>
+    <div class="tip">A partir de +9 el ataque y la defensa se quedan en +195 y lo que sigue subiendo es la <b>perforación</b>, hasta +1.620 en +99.</div>
+   </div></div>
+
+  <div class="page" id="p-monturas">
+   <div class="title_top"><h2>Monturas</h2><div class="top_sub">Fuente: datos del servidor · Actualizado 12/12/2026</div></div>
+   <div class="news_text">
+    <h3>Monturas del servidor</h3>
+    <p>El servidor tiene <em>353 monturas</em> registradas: de secta, de colección y especiales.</p>
+    <p>Cada montura que consigues cuenta para tu colección de monturas y te da atributos extra.</p>
+   </div></div>
+
+  <div class="page" id="p-economia">
+   <div class="title_top"><h2>Economía del servidor</h2><div class="top_sub">Fuente: datos del servidor · Actualizado 12/12/2026</div></div>
+   <div class="news_text">
+    <h3>Monedas</h3>
+    <table><tr><th>Moneda</th><th>Cómo se obtiene</th></tr>
+    <tr><td>Lingotes</td><td>Solo por recarga. Cualquier otra forma de conseguirlos se sanciona.</td></tr>
+    <tr><td>Oro</td><td>Jugando: misiones, comercio y tiendas de jugadores.</td></tr></table>
+    <h3>Comercio entre jugadores</h3>
+    <table><tr><th>Lugar</th><th>Comisión</th></tr><tr><td>Puesto de jugador</td><td>15%</td></tr><tr><td>Mercado</td><td>2%</td></tr></table>
+   </div></div>
+
+
+  </div>
+ </div>
+
+ <div class="pg" id="t-recarga">
+  <div class="pt"><b>Recarga</b><small>APOYA AL SERVIDOR</small></div>
+  <p style="text-align:center;color:#d8c8b0;margin:10px 0 20px">Tasa del servidor: <b style="color:#ffd76a">1 dólar = 1.000 lingotes</b>. Es la única forma de obtener lingotes.</p>
+  <div class="g4">
+   <div class="card"><div class="ic">💰</div><h4>1.000 lingotes</h4><p>$ 1</p></div>
+   <div class="card"><div class="ic">💰</div><h4>5.000 lingotes</h4><p>$ 5</p></div>
+   <div class="card"><div class="ic">💎</div><h4>10.000 lingotes</h4><p>$ 10</p></div>
+   <div class="card top"><div class="ic">👑</div><h4>50.000 lingotes</h4><p>$ 50</p></div>
+  </div>
+  <p class="av" style="text-align:center;margin-top:16px">La recarga se abrirá con el servidor. Los lingotes llegan al entrar al juego o cambiar de mapa.</p>
+ </div>
+
+ <div class="pg" id="t-cuenta">
+  <div class="pt"><b>Mi cuenta</b><small>REGISTRO · INGRESO · REFERIDOS</small></div>
+  <div class="ptabs" id="ctabs"><a data-c="c-reg">Crear cuenta</a><a data-c="c-ing">Iniciar sesión</a><a data-c="c-ref">Invitar amigos</a><a data-c="c-sop">Soporte</a></div>
+  <div class="cpg" id="c-reg"><div class="frm" style="max-width:460px;margin:auto"><h3>Crear cuenta</h3>
+   <input placeholder="Usuario"><input type="email" placeholder="Correo"><input type="password" placeholder="Contraseña"><input id="ref" placeholder="Código de referido (opcional)">
+   <button class="gbtn" onclick="okF(this)">Registrarme</button><div class="msg">✔ El registro se activará con la apertura del servidor.</div></div></div>
+  <div class="cpg" id="c-ing"><div class="frm" style="max-width:460px;margin:auto"><h3>Iniciar sesión</h3>
+   <input placeholder="Usuario"><input type="password" placeholder="Contraseña">
+   <button class="gbtn" onclick="okF(this)">Entrar</button><div class="msg">✔ El ingreso se activará con la apertura del servidor.</div>
+   <p class="av">¿Olvidaste tu contraseña? Escríbenos por WhatsApp.</p></div></div>
+  <div class="cpg" id="c-ref"><div class="g2">
+   <ul class="pasos"><li><div class="n">1</div><div><b>Copia tu enlace</b><br><span class="av">Lo verás aquí al iniciar sesión.</span></div></li>
+    <li><div class="n">2</div><div><b>Tu amigo se registra</b><br><span class="av">Con tu enlace y correo verificado.</span></div></li>
+    <li><div class="n">3</div><div><b>Tu amigo recarga</b><br><span class="av">Tú recibes un premio en objetos dentro del juego (nunca lingotes).</span></div></li></ul>
+   <div class="frm"><h3>Tu enlace</h3><input id="enlace" value="Inicia sesión para ver tu enlace" readonly>
+    <button class="gbtn" onclick="navigator.clipboard&&navigator.clipboard.writeText(enlace.value)">📋 Copiar enlace</button>
+    <p class="av">Una cuenta por correo/teléfono. Premios solo con recarga confirmada.</p></div></div></div>
+  <div class="cpg" id="c-sop"><div class="g3">
+   <div class="card"><div class="ic">🔑</div><h4>Cambiar mis datos</h4><p>Correo, contraseña y teléfono (al abrir el servidor).</p></div>
+   <div class="card"><div class="ic">🛡</div><h4>Seguridad</h4><p>Nunca compartas tu contraseña. El equipo jamás te la pedirá.</p></div>
+   <div class="card"><div class="ic">💬</div><h4>Soporte en línea</h4><p>Errores del juego o reportes: escríbenos por WhatsApp.</p></div>
+  </div></div>
+ </div>
+
+</div></div>
 <footer>
  <div class="fcols"><a href="#"><i>💬</i>Grupo WhatsApp</a><a href="#"><i>👥</i>Facebook</a><a href="#"><i>♪</i>TikTok</a><a href="#"><i>🎮</i>Discord</a><a href="#"><i>▶</i>YouTube</a></div>
  © 2026 Ángeles y Demonios · Servidor de Tian Long Ba Bu<br>Juega con moderación. Evita jugar demasiadas horas seguidas.</footer>
@@ -242,16 +428,16 @@ const SM={tianshan:'Tianshan',shaolin:'Shaolin',mingjiao:'Ming',gaibang:'Mendigo
 function verS(el){const k=Object.keys(SM).find(k=>SM[k]==el.querySelector('b').textContent);const x=SECTAS.find(a=>a[0]==k)||SECTAS.find(a=>a[0].startsWith(k.slice(0,4)));if(!x)return;
  document.querySelectorAll('.sch').forEach(e=>e.classList.toggle('on',e==el));sImg.style.opacity=0;setTimeout(()=>{sImg.src='img/pre/s-'+x[0]+'.png';sImg.style.opacity=1},200);sNom.textContent=x[1];sRol.textContent=x[2];sTxt.textContent=x[3]}
 verS(document.querySelector('.sch'));
-const SL=[['img/pre/hero.jpg','⚔ Pre-registro abierto: premios para los primeros 100','prerregistro.html'],['img/pre/shot2.jpg','10 escuelas legendarias te esperan','#escuelas'],['img/pre/shot3.jpg','Economía justa: lingotes solo por recarga','datos.html#economia'],['img/pre/shot4.jpg','Cine: mira las películas del mundo','#cine']];let si=0;
+const SL=[['img/pre/hero.jpg','⚔ Pre-registro abierto: premios para los primeros 100','#pre'],['img/pre/shot2.jpg','10 escuelas legendarias te esperan','#escuelas'],['img/pre/shot3.jpg','Economía justa: lingotes solo por recarga','#datos/economia'],['img/pre/shot4.jpg','Cine: mira las películas del mundo','#cine']];let si=0;
 sldD.innerHTML=SL.map((_,i)=>`<i onclick="event.stopPropagation();verSl(${i})"></i>`).join('');
 function verSl(i){si=i;sld.style.backgroundImage=`url(${SL[i][0]})`;sldT.textContent=SL[i][1];sldD.querySelectorAll('i').forEach((d,j)=>d.classList.toggle('on',j==i))}
 sld.onclick=()=>location.href=SL[si][2];sld.style.cursor='pointer';verSl(0);setInterval(()=>verSl((si+1)%SL.length),5000);
 const N=[
- ['Anuncios','[Anuncio]','Economía justa: lingotes solo por recarga','datos.html#economia','12/12'],
- ['Eventos','[Evento]','Pre-registro abierto: gana premios antes de la apertura','prerregistro.html','12/12'],
- ['Guías','[Guía]','Fusión de gemas: 5 iguales = 100 %','datos.html#fusion','12/12'],
- ['Guías','[Guía]','Mejora de equipo hasta +99','datos.html#mejora','12/12'],
- ['Guías','[Datos]','Todas las gemas y sus valores','datos.html#gemas','12/12'],
+ ['Anuncios','[Anuncio]','Economía justa: lingotes solo por recarga','#datos/economia','12/12'],
+ ['Eventos','[Evento]','Pre-registro abierto: gana premios antes de la apertura','#pre','12/12'],
+ ['Guías','[Guía]','Fusión de gemas: 5 iguales = 100 %','#datos/fusion','12/12'],
+ ['Guías','[Guía]','Mejora de equipo hasta +99','#datos/mejora','12/12'],
+ ['Guías','[Datos]','Todas las gemas y sus valores','#datos/gemas','12/12'],
  ['Noticias','[Noticia]','Ángeles y Demonios: así es el nuevo servidor','#escuelas','12/12'],
  ['Noticias','[Noticia]','Estreno en el Cine: El Despertar de la Sombra','#cine','12/12'],
  ['Eventos','[Evento]','Apertura del servidor: regalos de bienvenida','#','Pronto'],
@@ -263,4 +449,49 @@ const GAL=[['img/pre/shot1.jpg','img/pre/shot2.jpg','img/pre/shot3.jpg','img/pre
  F.map((f,i)=>`<img src="img/cine/${f[0]}.jpg" loading="lazy" title="${f[1]}" onclick="sel(${i},1);cine.scrollIntoView({behavior:'smooth'})">`).join(''),
  '<div class="vacio">🎨 ¿Hiciste un dibujo, video o captura del juego? Envíalo por WhatsApp o Facebook y lo publicamos aquí con tu nombre.</div>'];
 function galT(i){galg.innerHTML=GAL[i];gtabs.querySelectorAll('a').forEach((a,j)=>a.classList.toggle('on',j==i))}galT(0);
+
+// ===== PESTAÑAS (#pre, #datos/gemas, #recarga, #cuenta/c-ref) =====
+const TABS=['pre','cuenta'];
+function abrirT(t,sub){if(!TABS.includes(t))return;pane.classList.add('on');document.body.style.overflow='hidden';
+ document.querySelectorAll('.pg').forEach(p=>p.classList.toggle('on',p.id=='t-'+t));
+ document.querySelectorAll('.nav li>a').forEach(a=>a.classList.toggle('act',a.getAttribute('href')=='#'+t));
+ if(t=='datos')verD(sub||'gemas');if(t=='cuenta')verC(sub||'c-reg');pane.scrollTop=0}
+function cerrarT(){pane.classList.remove('on');document.body.style.overflow='';document.querySelectorAll('.nav li>a').forEach(a=>a.classList.remove('act'));
+ if(TABS.includes(location.hash.slice(1).split('/')[0]))history.replaceState(0,'',location.pathname+location.search)}
+function verD(d){document.querySelectorAll('.dt .page').forEach(p=>p.classList.toggle('on',p.id=='p-'+d));dtabs.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.d==d))}
+function verC(c){document.querySelectorAll('.cpg').forEach(p=>p.style.display=p.id==c?'block':'none');ctabs.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.c==c))}
+dtabs.querySelectorAll('a').forEach(a=>a.onclick=()=>{verD(a.dataset.d);history.replaceState(0,'','#datos/'+a.dataset.d)});
+ctabs.querySelectorAll('a').forEach(a=>a.onclick=()=>{verC(a.dataset.c);history.replaceState(0,'','#cuenta/'+a.dataset.c)});
+function ruta(){const [t,s]=location.hash.slice(1).split('/');if(TABS.includes(t))abrirT(t,s);else if(pane.classList.contains('on'))cerrarT()}
+addEventListener('hashchange',ruta);addEventListener('keydown',e=>{if(e.key=='Escape')cerrarT()});
+// enlaces a secciones de la portada cierran la pestaña
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href').slice(1).split('/')[0];
+ if(!TABS.includes(h)&&pane.classList.contains('on'))cerrarT();if(h=='')e.preventDefault()||(cerrarT(),scrollTo({top:0,behavior:'smooth'}))});
+function okF(b){b.nextElementSibling.style.display='block'}
+
+// ===== PRE-REGISTRO (cambiar aquí) =====
+const APERTURA=new Date("2027-01-15T20:00:00-05:00"); // fecha de apertura (hora Perú)
+const API_REG="";      // URL de Google Sheets /exec (vacío = falta conectar)
+const BASE_REG=0;
+const METAS=[[500,"Doble EXP 3 días"],[1000,"Montura para todos"],[3000,"Caja de gemas"],[5000,"Evento x2 drop"]];
+const URL_SITIO=location.href.split("?")[0].split("#")[0];
+const rq=new URLSearchParams(location.search).get("ref");if(rq)ref.value=rq;
+function compartir(id,link){const t=encodeURIComponent("⚔️ ¡Pre-regístrate gratis en Ángeles y Demonios y gana montura y gemas antes de la apertura! ");const u=encodeURIComponent(link);
+ document.getElementById(id).innerHTML=`<a style="background:#1877f2" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=${u}">Facebook</a><a style="background:#25d366" target="_blank" href="https://wa.me/?text=${t}${u}">WhatsApp</a><a style="background:#333" href="javascript:void 0" onclick="navigator.clipboard&&navigator.clipboard.writeText('${link}');this.textContent='¡Copiado!'">TikTok / copiar</a>`}
+compartir("botComp2",URL_SITIO+"#pre");
+function pintarReg(n){document.querySelectorAll('.nreg').forEach(e=>e.textContent=n.toLocaleString('es'));
+ barra.style.width=Math.min(100,n/METAS[METAS.length-1][0]*100)+"%";
+ metas.innerHTML=METAS.map(m=>`<div class="${n>=m[0]?'ok':''}">${n>=m[0]?'✅':'🔒'} ${m[0].toLocaleString('es')}<br>${m[1]}</div>`).join("");
+ cupo1.textContent=n>=100?"Agotado":`Quedan ${100-n}`;cupo2.textContent=n>=1000?"Agotado":`Quedan ${Math.min(900,1000-n)}`}
+pintarReg(BASE_REG);
+if(API_REG){fetch(API_REG).then(r=>r.json()).then(j=>pintarReg(j.total||0)).catch(()=>{})}
+async function preReg(){const nom=pNom.value.trim(),cor=pCor.value.trim();
+ if(!nom||!/^\S+@\S+\.\S+$/.test(cor)){pMsg.style.color="#ff6a6a";pMsg.textContent="Escribe tu nombre y un correo válido.";pMsg.style.display="block";return}
+ const d={nombre:nom,correo:cor,whatsapp:pWsp.value.trim(),ref:rq||""};
+ if(API_REG){try{await fetch(API_REG,{method:"POST",mode:"no-cors",body:JSON.stringify(d)})}catch(e){}}
+ pMsg.style.color="#7ad38d";pMsg.textContent=API_REG?"✔ ¡Listo! Tu premio está reservado.":"✔ Formulario listo (falta conectar al servidor).";pMsg.style.display="block";
+ compartir("botComp",URL_SITIO+"?ref="+encodeURIComponent(cor.split("@")[0])+"#pre");pComp.style.display="block"}
+function tic(){const d=APERTURA-new Date();if(d<=0){document.querySelector('.crono').style.display='none';return}
+ const z=x=>String(Math.floor(x)).padStart(2,"0");cd.textContent=z(d/864e5);ch.textContent=z(d/36e5%24);cm.textContent=z(d/6e4%60);cs.textContent=z(d/1e3%60);setTimeout(tic,1000)}
+tic();ruta();
 </script></body></html>
