@@ -499,13 +499,13 @@ function galT(i){galg.innerHTML=GAL[i];gtabs.querySelectorAll('a').forEach((a,j)
 
 
 // ===== API APUS (registro / recuperar / recarga) =====
-const API='/api';const mil=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');let CFGW={paquetes:[],whatsapp:'51900212161'},PAQ=null;
+const API='/api';const mil=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');let CFGW={paquetes:[{soles:10,lingotes:3000},{soles:20,lingotes:6000},{soles:50,lingotes:15750,extra:'+5%'},{soles:100,lingotes:33000,extra:'+10%'}],whatsapp:'51900212161'},PAQ=null;
 function m(el,ok,t){el.style.color=ok?'#7ad38d':'#ff6a6a';el.textContent=t;el.style.display='block'}
 async function post(ruta,d){try{const r=await fetch(API+ruta,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});return await r.json()}catch(e){return{ok:false,msg:'Sin conexión con el servidor. Intenta de nuevo.'}}}
 function pintarWsp(){document.querySelectorAll('a.wsp').forEach(a=>a.href='https://wa.me/'+CFGW.whatsapp+'?text='+encodeURIComponent('Hola, soy jugador de Apus Online'))}
 function pintarPaq(){paqs.innerHTML=CFGW.paquetes.map(p=>`<div class="card pk" data-s="${p.soles}"><div class="ic">${p.soles>=100?'👑':p.soles>=50?'💎':'💰'}</div><h4>${mil(p.lingotes)} lingotes</h4><p>S/ ${p.soles}</p>${p.extra?`<small>${p.extra} extra</small>`:''}</div>`).join('');
  paqs.querySelectorAll('.pk').forEach(c=>c.onclick=()=>{PAQ=c.dataset.s;paqs.querySelectorAll('.pk').forEach(x=>x.classList.toggle('sel',x==c));rMonto.textContent='S/ '+PAQ})}
-fetch(API+'/config').then(r=>r.json()).then(j=>{if(j.ok){CFGW=j;pintarPaq();pintarWsp()}}).catch(()=>{pintarWsp();paqs.innerHTML='<p class="av" style="grid-column:1/-1;text-align:center">La recarga no está disponible ahora. Escríbenos por WhatsApp.</p>'});pintarWsp();
+pintarPaq();pintarWsp();fetch(API+'/config').then(r=>r.json()).then(j=>{if(j.ok&&j.paquetes&&j.paquetes.length){CFGW=j;PAQ=null;rMonto.textContent='elige un monto';pintarPaq();pintarWsp()}}).catch(()=>{});
 async function registrar(){if(gC.value!==gC2.value)return m(gMsg,0,'Las contraseñas no son iguales.');
  gBtn.disabled=true;const j=await post('/registro',{usuario:gU.value,clave:gC.value,correo:gM.value,wsp:gW.value,web:gHp.value});gBtn.disabled=false;m(gMsg,j.ok,j.msg);
  if(j.ok){gC.value=gC2.value=''}}
