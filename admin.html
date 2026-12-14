@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Apus Online · Admin recargas</title>
+<style>
+body{margin:0;background:#140608;color:#eadbc4;font:14px system-ui,sans-serif}
+header{padding:14px 18px;background:#2a0c0e;border-bottom:1px solid #6a3a10;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+h1{font-size:18px;margin:0;color:#ffd76a}main{padding:14px;max-width:900px;margin:auto}
+input,button,select{font:inherit;padding:8px 10px;border-radius:6px;border:1px solid #6a3a10;background:#1e0a0c;color:#eadbc4}
+button{cursor:pointer;background:#c4741e;color:#200;font-weight:700;border:0}button.no{background:#5a2020;color:#fdd}
+.p{display:grid;grid-template-columns:120px 1fr;gap:12px;background:#22090b;border:1px solid #4a2410;border-radius:10px;padding:12px;margin:10px 0}
+.p img{width:120px;border-radius:6px;cursor:zoom-in}.p b{color:#ffd76a}.est{font-weight:700}
+.pendiente{color:#ffcf6a}.aprobado{color:#7ad38d}.rechazado{color:#ff7a7a}.av{color:#a89880;font-size:12px}
+#zoom{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center}#zoom img{max-width:95vw;max-height:95vh}
+</style></head><body>
+<header><h1>Recargas · Apus Online</h1><input id="k" type="password" placeholder="Clave admin"><button onclick="cargar()">Entrar</button>
+<select id="f" onchange="pintar()"><option value="pendiente">Pendientes</option><option value="">Todos</option></select><span id="info" class="av"></span></header>
+<main id="lista"><p class="av">Escribe la clave de admin.</p></main>
+<div id="zoom" onclick="this.style.display='none'"><img></div>
+<script>
+let P=[],fotos={};k.value=sessionStorage.k||'';
+const H=()=>({'X-Clave':k.value,'Content-Type':'application/json'});
+async function cargar(){sessionStorage.k=k.value;const r=await fetch('/api/admin/pedidos',{method:'POST',headers:H(),body:'{}'});const j=await r.json();
+ if(!j.ok){lista.innerHTML='<p class="rechazado">'+(j.msg||'Error')+'</p>';return}P=j.pedidos;info.textContent=j.cuentas+' cuentas creadas en la web';pintar()}
+async function foto(n){if(fotos[n])return fotos[n];const r=await fetch('/api/admin/foto/'+n,{headers:H()});return fotos[n]=URL.createObjectURL(await r.blob())}
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+async function pintar(){const L=P.filter(p=>!f.value||p.estado==f.value);
+ lista.innerHTML=L.length?'':'<p class="av">No hay pedidos.</p>';
+ for(const p of L){const d=document.createElement('div');d.className='p';
+  d.innerHTML=`<img alt="comprobante"><div><div><b>S/ ${p.soles}</b> → ${p.lingotes.toLocaleString('es')} lingotes · personaje <b>${esc(p.personaje)}</b></div>
+  <div>Operación Yape: <b>${esc(p.operacion)}</b></div><div class="av">Pedido ${p.id} · ${p.fecha} · IP ${esc(p.ip)}</div>
+  <div class="est ${p.estado}">${p.estado}${p.nota?' · '+esc(p.nota):''}</div>
+  ${p.estado=='pendiente'?`<p><button onclick="decidir('${p.id}','aprobar')">✔ Aprobar y entregar</button> <button class="no" onclick="decidir('${p.id}','rechazar')">✖ Rechazar</button></p>`:''}</div>`;
+  lista.appendChild(d);foto(p.foto).then(u=>{const i=d.querySelector('img');i.src=u;i.onclick=()=>{zoom.querySelector('img').src=u;zoom.style.display='flex'}})}}
+async function decidir(id,accion){let motivo='';
+ if(accion=='aprobar'&&!confirm('¿Ya viste el pago en tu Yape? Se entregarán los lingotes.'))return;
+ if(accion=='rechazar'){motivo=prompt('Motivo (lo verá el jugador):','Pago no encontrado');if(motivo===null)return}
+ const r=await fetch('/api/admin/decidir',{method:'POST',headers:H(),body:JSON.stringify({id,accion,motivo})});const j=await r.json();alert(j.msg);cargar()}
+if(k.value)cargar();
+</script></body></html>
