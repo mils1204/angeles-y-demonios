@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><base href="/catalogo/"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catálogo de Apus Online</title><meta name="description" content="Monturas, mascotas y ropa de Apus Online con imagen y datos.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0507;--sup:#1b0d10;--sup2:#2a1418;--line:#54302a;--ink:#f2e6d8;--mute:#c4aa98;--oro:#ffd76a}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans",sans-serif}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+.w{max-width:1200px;margin:auto;padding:0 20px}
+header{background:linear-gradient(#4a0d14,#24080c);border-bottom:1px solid var(--line)}header .w{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px}
+header a{color:var(--oro);text-decoration:none;min-height:44px;display:flex;align-items:center}.logo{font:900 22px Cinzel,serif}
+h1{font:700 clamp(28px,5vw,42px)/1.15 Cinzel,serif;color:var(--oro);margin:32px 0 20px}
+.tabs{display:flex;gap:8px}.tabs button{flex:0 1 160px;min-height:48px;border:1px solid var(--line);border-radius:8px;background:var(--sup)}.tabs .on{background:var(--oro);color:#2b0a0a;font-weight:600;border-color:var(--oro)}
+.f{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin:18px 0 8px}.f label{font-size:14px;color:var(--mute)}.f input,.f select{display:block;width:100%;min-height:46px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--sup)}
+#n{color:var(--mute);margin:8px 0 14px}
+#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+.c{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--sup);border:1px solid var(--line);border-radius:10px;padding:16px 10px;text-align:center}.c:hover{background:var(--sup2);border-color:var(--oro)}
+.c img{width:80px;height:80px;border-radius:8px}.c b{line-height:1.25;overflow-wrap:anywhere}.c span{font-size:14px;color:var(--mute);line-height:1.35}.c .p{color:var(--oro)}
+#mas{display:block;margin:24px auto 0;min-height:48px;padding:0 28px;border:1px solid var(--oro);border-radius:8px;background:none;color:var(--oro)}[hidden]{display:none!important}
+footer{color:var(--mute);font-size:14px;padding:32px 0 40px}
+dialog{margin:auto;width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid var(--oro);border-radius:14px;background:var(--sup);color:var(--ink);padding:24px}dialog::backdrop{background:#000b}
+.cab{display:flex;gap:18px;align-items:center}.cab img{width:112px;height:112px;border-radius:10px}.cab h2{font:700 24px/1.2 Cinzel,serif;color:var(--oro);margin:0}
+dl{display:grid;grid-template-columns:1fr auto;margin:18px 0}dt,dd{margin:0;padding:8px 0;border-bottom:1px solid var(--line)}dt{color:var(--mute)}dd{text-align:right;font-weight:600}
+.niv{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.niv button{min-width:52px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:none}.niv .on{background:var(--oro);color:#2b0a0a}
+.x{width:100%;min-height:46px;border:0;border-radius:8px;background:#8f1822;color:#fff}
+@media(max-width:640px){.f{grid-template-columns:1fr 1fr}.f>:first-child{grid-column:1/-1}#g{grid-template-columns:1fr 1fr}.tabs button{flex:1}}
+</style></head><body>
+<header><div class="w"><a class="logo" href="../">APUS ONLINE</a><a href="../">Volver a la web</a></div></header>
+<main class="w"><h1>Catálogo</h1>
+<div class="tabs" id="t"><button data-t="monturas">Monturas</button><button data-t="mascotas">Mascotas</button><button data-t="ropa">Ropa</button></div>
+<div class="f"><label>Buscar por nombre<input id="q" type="search" autocomplete="off"></label><label>Mostrar<select id="fi"></select></label><label>Ordenar<select id="or"></select></label></div>
+<p id="n" role="status">Cargando…</p><div id="g"></div><button id="mas" hidden>Ver más</button></main>
+<footer class="w">Datos tomados del servidor. Solo se muestra precio en lo que vende la tienda de lingotes.</footer>
+<dialog id="d"></dialog>
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nf=n=>n.toLocaleString('es-PE'),pl=(n,a,b)=>n+' '+(n==1?a:b);
+const ult=x=>x[2][x[2].length-1],mag=x=>{const a=ult(x)[1];return a[0]>a[2]*1.1?'Físico':a[2]>a[0]*1.1?'Mágico':'Equilibrado'};
+const dur=x=>x[4].includes(0)?'Permanente':'Por días',abc=(a,b)=>a[0].localeCompare(b[0],'es');
+const T={
+ monturas:{f:[['Todas',()=>1],['Vuelan',x=>x[4]],['Para 2 o más',x=>x[3]>1],['Para una persona',x=>x[3]==1]],o:[['Más rápidas',(a,b)=>b[2]-a[2]||abc(a,b)],['Nombre',abc]],
+  s:x=>`Velocidad +${x[2]} %<br>${pl(x[3],'persona','personas')}${x[4]?', vuela':''}`,d:x=>[['Velocidad',`+${x[2]} %`],['Cuántos suben',x[3]],['Vuela',x[4]?'Sí':'No'],['Escuela',x[5]||'Todas']]},
+ mascotas:{f:[['Todas',()=>1],...['Físico','Mágico','Equilibrado'].map(t=>['Ataque '+t.toLowerCase(),x=>mag(x)==t]),['Hasta nivel 30',x=>x[2][0][0]<=30]],o:[['Nivel más bajo',(a,b)=>a[2][0][0]-b[2][0][0]||abc(a,b)],['Más crecimiento',(a,b)=>Math.max(...b[2].map(v=>v[2]))-Math.max(...a[2].map(v=>v[2]))||abc(a,b)],['Nombre',abc]],
+  s:x=>`Desde nivel ${x[2][0][0]}<br>Ataque ${mag(x).toLowerCase()}`},
+ ropa:{f:[['Toda',()=>1],['Permanente',x=>x[4].includes(0)],['Por días',x=>!x[4].includes(0)]],o:[['Nombre',abc],['Nivel más bajo',(a,b)=>a[2]-b[2]||abc(a,b)]],
+  s:x=>`Desde nivel ${x[2]}<br>${dur(x)}`,d:x=>[['Nivel para usarla',x[2]],['Duración',x[4].map(d=>d?pl(d,'día','días'):'Permanente').join(', ')]]}};
+let D,t='monturas',n=60,l=[];
+const pre=x=>t!='monturas'&&x[3]?`<span class="p">${nf(x[3])} lingotes</span>`:'',im=x=>`<img src="iconos/${esc(x[1])}.webp" alt="" loading="lazy">`;
+function pinta(){const z=$('#q').value.toLowerCase().trim();l=D[t].filter(x=>x[0].toLowerCase().includes(z)&&T[t].f[$('#fi').value][1](x)).sort(T[t].o[$('#or').value][1]);
+ $('#n').textContent=l.length?pl(l.length,'resultado','resultados'):'No hay nada con ese nombre o filtro.';$('#g').innerHTML=l.slice(0,n).map((x,i)=>`<button class="c" data-i="${i}">${im(x)}<b>${esc(x[0])}</b><span>${T[t].s(x)}</span>${pre(x)}</button>`).join('');$('#mas').hidden=l.length<=n}
+function pone(k){t=T[k]?k:'monturas';n=60;document.querySelectorAll('#t button').forEach(b=>{const s=b.dataset.t==t;b.classList.toggle('on',s);b.setAttribute('aria-pressed',s)});
+ for(const[s,c]of[['#fi','f'],['#or','o']])$(s).innerHTML=T[t][c].map((x,i)=>`<option value="${i}">${x[0]}</option>`).join('');$('#q').value='';pinta()}
+function ver(x,v=0){const m=t=='mascotas',a=m&&x[2][v],f=m?[['Se lleva desde',`Nivel ${a[0]}`],['Crecimiento máximo',a[2].toFixed(3)],...['Fuerza','Vida','Espíritu','Agilidad','Defensa'].map((k,i)=>[k,nf(a[1][i])])]:T[t].d(x);
+ if(t!='monturas'&&x[3])f.push([m?'Huevo en la tienda':'En la tienda',nf(x[3])+' lingotes']);
+ $('#d').innerHTML=`<div class="cab">${im(x)}<h2>${esc(x[0])}</h2></div>${m&&x[2].length>1?`<div class="niv" aria-label="Versión por nivel">${x[2].map((y,i)=>`<button data-v="${i}" class="${i==v?'on':''}">Nv ${y[0]}</button>`).join('')}</div>`:''}<dl>${f.map(y=>`<dt>${y[0]}</dt><dd>${esc(y[1])}</dd>`).join('')}</dl>${m?'<p>Se muestra la mejor variante de cada nivel.</p>':''}<button class="x" data-x="1">Cerrar</button>`;
+ $('#d').onclick=e=>{const b=e.target.closest('button');if(e.target==$('#d')||b&&b.dataset.x)$('#d').close();else if(b)ver(x,+b.dataset.v)};if(!$('#d').open)$('#d').showModal()}
+$('#t').onclick=e=>{const b=e.target.closest('button');if(b){history.replaceState(0,'','#'+b.dataset.t);pone(b.dataset.t)}};
+$('#q').oninput=$('#fi').onchange=$('#or').onchange=()=>{n=60;pinta()};$('#mas').onclick=()=>{n+=60;pinta()};
+$('#g').onclick=e=>{const b=e.target.closest('.c');if(b)ver(l[b.dataset.i])};
+fetch('datos.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{D=j;pone(location.hash.slice(1));onhashchange=()=>pone(location.hash.slice(1))}).catch(()=>$('#n').textContent='No se pudo cargar el catálogo. Recarga la página.');
+}
+</script></body></html>
