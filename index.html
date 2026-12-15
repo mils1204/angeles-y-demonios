@@ -192,6 +192,7 @@ footer{padding:40px 20px 26px}.fcols{display:flex;justify-content:center;gap:34p
 .req li{color:#d8c8b0;line-height:1.9;padding-left:18px;position:relative}.req li:before{content:"◆";position:absolute;left:0;color:#c4741e;font-size:10px;top:2px}
 .pk{cursor:pointer;transition:.15s}.pk.sel{border-color:#ffd76a;box-shadow:0 0 22px rgba(255,200,80,.45);transform:translateY(-3px)}
 .pk small{display:block;color:#7ad38d;font-weight:700;margin-top:4px}
+.mets{display:flex;justify-content:center;gap:12px;margin:22px 0 0}.met{display:flex;align-items:center;gap:8px;padding:10px 22px;border:1px solid #6a3a10;border-radius:10px;cursor:pointer;font:700 16px "Noto Serif SC";color:#d8c8b0;background:rgba(0,0,0,.35)}.met.sel{border-color:#ffd76a;color:#ffd76a;box-shadow:0 0 18px rgba(255,200,80,.35)}.tico{width:26px;height:26px;flex:none}.yico{width:26px;height:26px;border-radius:7px;background:#742284;color:#fff;font:900 15px Arial;display:grid;place-items:center}.dir{font:13px monospace;word-break:break-all;background:#000;padding:8px;border-radius:8px;color:#ffd76a;margin:6px 0}
 .qr{max-width:260px;width:100%;display:block;margin:0 auto 10px;border-radius:12px}
 .frm label{display:block;color:#d8c8b0;font-size:13px;margin:8px 0 2px}.frm input[type=file]{color:#d8c8b0}
 .hp{position:absolute;left:-9999px}
@@ -391,16 +392,22 @@ footer{padding:40px 20px 26px}.fcols{display:flex;justify-content:center;gap:34p
  </div>
 
  <div class="pg" id="t-recarga">
-  <div class="pt"><b>Recarga</b><small>LINGOTES CON YAPE</small></div>
+  <div class="pt"><b>Recarga</b><small>LINGOTES CON YAPE O TRON</small></div>
   <p style="text-align:center;color:#d8c8b0;margin:10px 0 20px">Es la única forma de obtener lingotes. <b style="color:#ffd76a">1. Elige un monto</b></p>
   <div class="g4" id="paqs"></div>
+  <div class="mets"><a class="met sel" data-m="yape" onclick="elegirMet('yape')"><span class="yico">Y</span>Yape</a><a class="met" data-m="tron" onclick="elegirMet('tron')"><svg class="tico" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#EB0029"/><path fill="#fff" d="M14 15l30 6 9 9-21 24zm4 4l12 26 3-21zm18 5l-2 19 13-15zm1-2l9 7-4-5z"/></svg>TRON (USDT / TRX)</a></div>
   <div class="g2" style="margin-top:20px">
-   <div class="frm" style="text-align:center"><h3>2. Paga con Yape</h3>
+   <div class="frm" style="text-align:center" id="pTron" hidden><h3>2. Paga con TRON</h3>
+    <img class="qr" src="img/qr-tron.png" alt="QR billetera TRON">
+    <p class="av">Red <b>TRON (TRC-20)</b>. Envía <b id="rMontoT" style="color:#ffd76a">elige un monto</b> en USDT, o su equivalente en TRX, a esta dirección:</p>
+    <div class="dir">THgydBi2yYbsX5BaP4NZTExaF6X86qd7vG</div><button class="gbtn" onclick="navigator.clipboard.writeText('THgydBi2yYbsX5BaP4NZTExaF6X86qd7vG');this.textContent='✔ COPIADA'">COPIAR DIRECCIÓN</button>
+    <p class="av">⚠ Solo red TRON. Si envías por otra red (BEP-20, ERC-20…) el pago se pierde.</p></div>
+   <div class="frm" style="text-align:center" id="pYape"><h3>2. Paga con Yape</h3>
     <img class="qr" src="img/qr-yape.jpg" alt="QR Yape">
     <p class="av">Escanea el QR desde tu app Yape y paga el monto exacto: <b id="rMonto" style="color:#ffd76a">elige un monto</b>.</p></div>
    <div class="frm"><h3>3. Envía tu comprobante</h3>
     <label>Nombre de tu personaje (tal como sale en el juego)</label><input id="rPj" maxlength="24">
-    <label>Número de operación de Yape</label><input id="rOp" inputmode="numeric" maxlength="20">
+    <label id="rOpL">Número de operación de Yape</label><input id="rOp" maxlength="70">
     <label>Captura del pago</label><input id="rFoto" type="file" accept="image/*">
     <button class="gbtn" id="rBtn" onclick="recargar()" style="margin-top:12px">ENVIAR</button>
     <div class="msg" id="rMsg"></div>
@@ -499,12 +506,14 @@ function galT(i){galg.innerHTML=GAL[i];gtabs.querySelectorAll('a').forEach((a,j)
 
 
 // ===== API APUS (registro / recuperar / recarga) =====
-const API='/api';const mil=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');let CFGW={paquetes:[{soles:10,lingotes:3000},{soles:20,lingotes:6000},{soles:50,lingotes:15750,extra:'+5%'},{soles:100,lingotes:33000,extra:'+10%'}],whatsapp:'51900212161'},PAQ=null;
+const API='/api';const mil=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');let CFGW={paquetes:[{soles:10,lingotes:3000},{soles:20,lingotes:6000},{soles:50,lingotes:15750,extra:'+5%'},{soles:100,lingotes:33000,extra:'+10%'}],whatsapp:'51900212161'},PAQ=null,MET='yape';const USD={10:3,20:6,50:15,100:30},usd=p=>p.usd||USD[p.soles];
+function montoTxt(){const p=CFGW.paquetes.find(x=>String(x.soles)==String(PAQ));rMonto.textContent=p?'S/ '+p.soles:'elige un monto';rMontoT.textContent=p?usd(p)+' USDT':'elige un monto'}
+function elegirMet(k){MET=k;document.querySelectorAll('.met').forEach(x=>x.classList.toggle('sel',x.dataset.m==k));pYape.hidden=k!='yape';pTron.hidden=k!='tron';rOpL.textContent=k=='tron'?'Hash de la transacción (TXID, 64 caracteres)':'Número de operación de Yape';rOp.inputMode=k=='tron'?'text':'numeric'}
 function m(el,ok,t){el.style.color=ok?'#7ad38d':'#ff6a6a';el.textContent=t;el.style.display='block'}
 async function post(ruta,d){try{const r=await fetch(API+ruta,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});return await r.json()}catch(e){return{ok:false,msg:'Sin conexión con el servidor. Intenta de nuevo.'}}}
 function pintarWsp(){document.querySelectorAll('a.wsp').forEach(a=>a.href='https://wa.me/'+CFGW.whatsapp+'?text='+encodeURIComponent('Hola, soy jugador de Apus Online'))}
-function pintarPaq(){paqs.innerHTML=CFGW.paquetes.map(p=>`<div class="card pk" data-s="${p.soles}"><div class="ic">${p.soles>=100?'👑':p.soles>=50?'💎':'💰'}</div><h4>${mil(p.lingotes)} lingotes</h4><p>S/ ${p.soles}</p>${p.extra?`<small>${p.extra} extra</small>`:''}</div>`).join('');
- paqs.querySelectorAll('.pk').forEach(c=>c.onclick=()=>{PAQ=c.dataset.s;paqs.querySelectorAll('.pk').forEach(x=>x.classList.toggle('sel',x==c));rMonto.textContent='S/ '+PAQ})}
+function pintarPaq(){paqs.innerHTML=CFGW.paquetes.map(p=>`<div class="card pk" data-s="${p.soles}"><div class="ic">${p.soles>=100?'👑':p.soles>=50?'💎':'💰'}</div><h4>${mil(p.lingotes)} lingotes</h4><p>S/ ${p.soles} · $${usd(p)} USDT</p>${p.extra?`<small>${p.extra} extra</small>`:''}</div>`).join('');
+ paqs.querySelectorAll('.pk').forEach(c=>c.onclick=()=>{PAQ=c.dataset.s;paqs.querySelectorAll('.pk').forEach(x=>x.classList.toggle('sel',x==c));montoTxt()})}
 pintarPaq();pintarWsp();fetch(API+'/config').then(r=>r.json()).then(j=>{if(j.ok&&j.paquetes&&j.paquetes.length){CFGW=j;PAQ=null;rMonto.textContent='elige un monto';pintarPaq();pintarWsp()}}).catch(()=>{});
 async function registrar(){if(gC.value!==gC2.value)return m(gMsg,0,'Las contraseñas no son iguales.');
  gBtn.disabled=true;const j=await post('/registro',{usuario:gU.value,clave:gC.value,correo:gM.value,wsp:gW.value,web:gHp.value});gBtn.disabled=false;m(gMsg,j.ok,j.msg);
@@ -514,7 +523,7 @@ async function cambiarClave(){const j=await post('/recuperar/cambiar',{correo:kM
 function achicar(file){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,1400/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.85))};i.onerror=no;i.src=URL.createObjectURL(file)})}
 async function recargar(){if(!PAQ)return m(rMsg,0,'Primero elige un monto (paso 1).');if(!rFoto.files[0])return m(rMsg,0,'Sube la captura del pago.');
  rBtn.disabled=true;m(rMsg,1,'Enviando...');let foto;try{foto=await achicar(rFoto.files[0])}catch(e){rBtn.disabled=false;return m(rMsg,0,'No se pudo leer la foto.')}
- const j=await post('/recarga',{soles:PAQ,personaje:rPj.value,operacion:rOp.value.replace(/\D/g,''),foto});rBtn.disabled=false;m(rMsg,j.ok,j.msg);if(j.ok){eId.value=j.id;rOp.value='';rFoto.value=''}}
+ const j=await post('/recarga',{soles:PAQ,personaje:rPj.value,metodo:MET,operacion:MET=='tron'?rOp.value.trim():rOp.value.replace(/\D/g,''),foto});rBtn.disabled=false;m(rMsg,j.ok,j.msg);if(j.ok){eId.value=j.id;rOp.value='';rFoto.value=''}}
 async function verPedido(){const j=await post('/estado',{id:eId.value.trim()});if(!j.ok)return m(eMsg,0,j.msg);
  m(eMsg,j.estado!='rechazado',j.estado=='aprobado'?`✔ Aprobado: ${mil(j.lingotes)} lingotes enviados. Entra al juego o cambia de mapa.`:j.estado=='pendiente'?'⏳ Pendiente de revisión.':'✖ Rechazado'+(j.nota?': '+j.nota:'.'))}
 // ===== PESTAÑAS (#pre, #datos/gemas, #recarga, #cuenta/c-ref) =====

@@ -27,7 +27,7 @@ async function pintar(){const L=P.filter(p=>!f.value||p.estado==f.value);
  lista.innerHTML=L.length?'':'<p class="av">No hay pedidos.</p>';
  for(const p of L){const d=document.createElement('div');d.className='p';
   d.innerHTML=`<img alt="comprobante"><div><div><b>S/ ${p.soles}</b> → ${p.lingotes.toLocaleString('es')} lingotes · personaje <b>${esc(p.personaje)}</b></div>
-  <div>Operación Yape: <b>${esc(p.operacion)}</b></div><div class="av">Pedido ${p.id} · ${p.fecha} · IP ${esc(p.ip)}</div>
+  <div>${p.metodo=='tron'?`<b style="color:#ff4d4d">TRON</b> · TXID: <a target="_blank" href="https://tronscan.org/#/transaction/${esc(p.operacion)}">${esc(p.operacion).slice(0,16)}… (ver en Tronscan)</a>`:`Operación Yape: <b>${esc(p.operacion)}</b>`}</div><div class="av">Pedido ${p.id} · ${p.fecha} · IP ${esc(p.ip)}</div>
   <div class="est ${p.estado}">${p.estado}${p.nota?' · '+esc(p.nota):''}</div>
   ${p.estado=='pendiente'?`<p><button onclick="decidir('${p.id}','aprobar')">✔ Aprobar y entregar</button> <button class="no" onclick="decidir('${p.id}','rechazar')">✖ Rechazar</button></p>`:''}</div>`;
   lista.appendChild(d);foto(p.foto).then(u=>{const i=d.querySelector('img');i.src=u;i.onclick=()=>{zoom.querySelector('img').src=u;zoom.style.display='flex'}})}}
