@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Agentes de IA de Apus Online: un compañero que te ayuda en misiones, farmeo, pesca y minería. Próximamente."><title>Tu agente · Apus Online</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Noto+Serif+SC:wght@600;900&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--oro:#e6b04a;--luz:#ffe6a8;--tx:#f2e6d8;--sua:#c9b39c;--rojo:#8a1218;--pan:#1b090c;--lin:#5b3424}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:#0a0507;color:var(--tx);font:16px/1.6 "Noto Sans",sans-serif}a{color:inherit;text-decoration:none}
+.nav{position:sticky;top:0;z-index:9;background:#19060af2;border-bottom:1px solid #dca05a40}
+.in{max-width:1160px;margin:auto;padding:0 24px}.nav .in{display:flex;align-items:center;height:64px;gap:30px}
+.nav b{font:900 23px Cinzel;color:#ffd76a;white-space:nowrap}.nav a.l{font:600 15px "Noto Serif SC"}.nav a.l:hover{color:var(--luz)}.nav .sp{margin-left:auto}
+h1,h2{font-family:"Noto Serif SC",serif;font-weight:900;color:var(--luz);line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,60px)}h2{font-size:clamp(27px,3vw,36px)}
+.hero{background:linear-gradient(90deg,#0a0507 18%,#0a050799 60%,#0a050733),linear-gradient(transparent 70%,#0a0507),url(/agente/img/fondo.jpg) 50% 25%/cover}
+.hero .in{padding-top:96px;padding-bottom:96px}.hero p{max-width:33em;margin:20px 0 30px;font-size:18px}
+.cta{display:inline-block;border:1px solid #ffe0a0;background:linear-gradient(#ffcf6a,#c4741e);color:#2a0800;font:900 18px "Noto Serif SC";padding:14px 32px;cursor:pointer}.cta:hover{filter:brightness(1.1)}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+section{padding:64px 0}section>.in>p.sub{color:var(--sua);max-width:40em;margin-top:10px}
+.sabe{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.sabe dl{display:grid;grid-template-columns:auto 1fr;gap:14px 22px;margin-top:26px}dt{font:600 17px "Noto Serif SC";color:var(--oro)}dd{color:var(--tx)}
+.chat{background:#000c;border:1px solid var(--lin);padding:22px;font-size:16px;display:grid;gap:9px}.chat i{font-style:normal;color:#4fe3e3}.chat .a{color:#ffe94a}
+.conf{display:grid;grid-template-columns:1fr 360px;gap:52px;margin-top:34px;align-items:start}
+fieldset{border:0;margin-bottom:32px;min-width:0}legend,label.t{font:600 18px "Noto Serif SC";color:var(--luz);margin-bottom:12px;display:block}
+.esc{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.esc button{background:var(--pan);border:1px solid var(--lin);color:var(--tx);cursor:pointer;font:600 14px "Noto Sans";padding:0 0 8px;overflow:hidden}
+.esc span{display:block;height:92px;margin-bottom:7px;background-size:175%;background-position:46% 9%;background-color:#2a1013}
+.esc button:hover{border-color:var(--oro)}.esc .on{border-color:#ffd76a;box-shadow:0 0 0 2px #ffd76a;color:#ffd76a}
+.op{display:flex;flex-wrap:wrap;gap:10px}.op button{background:var(--pan);border:1px solid var(--lin);color:var(--tx);font:16px "Noto Sans";padding:10px 18px;cursor:pointer}.op button:hover{border-color:var(--oro)}.op .on{background:var(--rojo);border-color:#ffd76a;color:#fff3d0}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:20px}input{width:100%;background:#120609;border:1px solid var(--lin);color:#fff;font:16px "Noto Sans";padding:12px 14px}small{color:var(--sua);font-size:14px;display:block;margin-top:6px}
+.fic{position:sticky;top:88px;background:var(--pan);border:1px solid var(--oro)}
+.fic .r{height:350px;background:#2a1013 50% 0/cover no-repeat;position:relative}.fic .r b{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:#000b;color:#ffe94a;padding:3px 14px;max-width:90%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fic .d{padding:18px 20px 20px}.fic .li{display:flex;justify-content:space-between;gap:14px;padding:6px 0;border-bottom:1px solid #3d2119}.fic .li span{color:var(--sua)}.fic .to{font-size:20px;border:0;padding-top:12px;font-weight:600}.fic .to b{color:#ffd76a;font-size:15px}
+.fic .cta{width:100%;margin-top:12px;text-align:center}.ok{color:#8fe28f;margin-top:10px}.er{color:#ff9d8a;margin-top:10px}
+.pq{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.pq button{background:var(--pan);border:1px solid var(--lin);color:var(--tx);padding:18px 14px;text-align:left;cursor:pointer;font:15px "Noto Sans"}.pq button:hover{border-color:var(--oro)}.pq .on{border-color:#ffd76a;box-shadow:0 0 0 2px #ffd76a}
+.pq b{display:block;font:900 26px "Noto Serif SC";color:var(--luz);margin:4px 0}.pq em{font-style:normal;color:var(--sua);font-size:14px}
+.pago{background:#140709}.pas{counter-reset:p;display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:30px;list-style:none}.pas li{counter-increment:p}.pas li:before{content:counter(p);font:900 34px Cinzel;color:var(--oro);display:block;line-height:1.2}.pas b{color:var(--luz);display:block}
+.av{margin-top:30px;border:1px solid var(--oro);padding:14px 18px;color:var(--luz)}
+details{border-bottom:1px solid var(--lin);padding:16px 0;max-width:760px}summary{cursor:pointer;font:600 17px "Noto Serif SC";color:var(--luz)}details p{margin-top:8px}
+
+@media(max-width:900px){.sabe,.conf,.pas{grid-template-columns:1fr;gap:32px}.fic{position:static}.pq{grid-template-columns:1fr 1fr}.nav .l:not(.sp){display:none}section{padding:46px 0}}
+@media(max-width:560px){.in{padding:0 16px}.esc{grid-template-columns:repeat(3,1fr)}.dos{grid-template-columns:1fr}.nav b{font-size:18px}.hero .in{padding-top:64px;padding-bottom:64px}.hero{background:linear-gradient(#0a050799,#0a0507e6),url(/agente/img/fondo.jpg) 60% 25%/cover}}
+</style></head><body>
+<div class="nav"><div class="in"><a href="/"><b>APUS ONLINE</b></a><a class="l" href="#sabe">Qué sabe hacer</a><a class="l" href="#crear">Crear el tuyo</a><a class="l" href="#pago">Cómo se pagará</a><a class="l sp" href="#dudas">Dudas</a></div></div>
+<div class="hero"><div class="in"><h1>Un compañero<br>que juega contigo</h1><p><b style="color:#ffd76a">Próximamente.</b> Tu agente es un personaje de Apus Online guiado por inteligencia artificial. Le hablas por el chat del juego, entiende lo que le pides y sale a hacerlo a tu lado.</p><a class="cta" href="#crear">Crear mi agente</a></div></div>
+<section id="sabe"><div class="in sabe"><div><h2>Qué sabe hacer</h2><dl>
+<dt>Misiones</dt><dd>Te acompaña, habla con los personajes y acepta o entrega encargos.</dd>
+<dt>Farmeo</dt><dd>Caza el monstruo que le digas hasta que le pidas parar.</dd>
+<dt>Oficios</dt><dd>Pesca, mina y recoge hierbas, y te entrega lo que consigue.</dd>
+<dt>Compañía</dt><dd>Te sigue entre mapas, conversa y recuerda lo que le cuentas.</dd></dl></div>
+<div class="chat" aria-label="Ejemplo de conversación"><div><i>[Tú]</i> Kusi, necesito 10 peces y luego me alcanzas</div><div class="a"><i>[Kusi]</i> Voy a Erhai con la caña. Cuando los tenga te busco.</div><div><i>[Tú]</i> ¿cómo vas?</div><div class="a"><i>[Kusi]</i> Llevo 7. Hoy pican lento.</div><div><i>[Tú]</i> cuando acabes, ayúdame con los lobos</div><div class="a"><i>[Kusi]</i> Anotado: peces, te los doy, y a los lobos.</div></div></div></section>
+<section id="crear" style="padding-top:30px"><div class="in"><h2>¿Cómo será tu agente?</h2><p class="sub">Elige y mira cómo queda. Nace con tu mismo nivel y sube contigo.</p>
+<div class="conf"><form onsubmit="return false">
+<fieldset><legend>Escuela</legend><div class="esc" id="esc"></div></fieldset>
+<div class="dos"><fieldset><label class="t" for="nom">Nombre</label><input id="nom" maxlength="12" placeholder="Kusi"><small>Hasta 12 letras</small></fieldset>
+<fieldset><legend>Sexo</legend><div class="op" data-k="sexo"><button>Mujer</button><button>Hombre</button></div></fieldset></div>
+<fieldset><legend>¿En qué te ayudará más?</legend><div class="op" data-k="tarea"><button>Misiones</button><button>Farmeo</button><button>Pesca</button><button>Minería</button><button>Hierbas</button></div><small>Es su preferencia. Puedes pedirle lo demás cuando quieras.</small></fieldset>
+<fieldset><legend>Su forma de ser</legend><div class="op" data-k="caracter"><button>Alegre</button><button>Serio</button><button>Bromista</button><button>Callado</button></div></fieldset>
+<fieldset id="horas"><legend>Horas</legend><div class="pq" id="pq"></div><small>Solo cuentan mientras tu agente está encendido. Lo enciendes y apagas con el botón IA del juego.</small></fieldset>
+<div><fieldset><label class="t" for="per">Tu personaje en el juego</label><input id="per" placeholder="Nombre del personaje"><small>Necesitas nivel 10. Nunca te pediremos tu clave.</small></fieldset></div>
+</form>
+<aside class="fic"><div class="r" id="ret"><b id="fn"></b></div><div class="d" id="fd"></div></aside></div></div></section>
+<section class="pago" id="pago"><div class="in"><h2>Cómo se pagará</h2><ol class="pas"><li><b>Crea tu agente</b>Elige escuela, nombre, forma de ser y horas.</li><li><b>Paga con Yape o TRON</b>Envía el monto exacto y escribe el número de operación.</li><li><b>Recíbelo en el juego</b>Cuando confirmemos el pago, pulsa IA y enciéndelo.</li></ol>
+<p class="av espera">Los agentes todavía no están a la venta. Apúntate por WhatsApp y te avisaremos cuando abran. Hoy no se cobra nada: no envíes ningún pago.</p></div></section>
+<section id="dudas"><div class="in"><h2 style="margin-bottom:14px">Dudas</h2>
+<details open><summary>¿Qué pasa cuando se acaban las horas?</summary><p>Tu agente descansa. Conserva su nombre, su nivel y sus recuerdos, y vuelve cuando agregas más horas.</p></details>
+<details><summary>¿Cuántos agentes puedo tener?</summary><p>Uno por jugador.</p></details>
+<details><summary>¿Puede equivocarse?</summary><p>Sí. Es una inteligencia artificial: a veces entiende mal un pedido o muere en combate. Dile «para» y se detiene.</p></details>
+<details><summary>¿Otros jugadores pueden darle órdenes?</summary><p>No. Solo te obedece a ti.</p></details></div></section>
+<script>
+const $=i=>document.getElementById(i),E=[['shaolin','Shaolin','Defensa'],['mingjiao','Ming','Daño'],['gaibang','Mendigos','Combos'],['wudang','Wudang','Equilibrio'],['emei','Emei','Curación'],['xingxiu','Xingxiu','Veneno'],['tianlong','Tianlong','Control'],['tianshan','Tianshan','Asesino'],['xiaoyao','Xiaoyao','Daño en área'],['murong','Murong','Reflejo']];
+const P=[['Prueba','3 h'],['Corto','10 h'],['Semana','30 h'],['Mes','100 h']];
+const S={esc:4,pq:1,sexo:'Mujer',tarea:'Misiones',caracter:'Alegre'};let msg='';
+$('esc').innerHTML=E.map((e,i)=>`<button type="button" onclick="S.esc=${i};pin()"><span style="background-image:url(/agente/img/${e[0]}.webp)"></span>${e[1]}</button>`).join('');
+$('pq').innerHTML=P.map((p,i)=>`<button type="button" onclick="S.pq=${i};pin()">${p[0]}<b>${p[1]}</b></button>`).join('');
+document.querySelectorAll('.op').forEach(o=>o.querySelectorAll('button').forEach(b=>{b.type='button';b.onclick=()=>{S[o.dataset.k]=b.textContent;pin()}}));
+$('nom').oninput=()=>pin();
+function enviar(){const n=$('nom').value.trim(),q=$('per').value.trim(),f=!n?'nom':!q?'per':'';
+ if(f){msg='<p class="er" role="alert">Falta '+{nom:'el nombre de tu agente',per:'el nombre de tu personaje'}[f]+'.</p>';pin(1);$(f).focus();return}
+ const t=`Hola, quiero un agente de IA en Apus Online. Avísenme cuando abran.\nMi personaje: ${q}\nAgente: ${n} (${S.sexo})\nEscuela: ${E[S.esc][1]}\nAyuda en: ${S.tarea}\nForma de ser: ${S.caracter}\nHoras: ${P[S.pq][1]}`;
+ const u='https://wa.me/51900212161?text='+encodeURIComponent(t);window.open(u,'_blank','noopener');
+ msg=`<p class="ok" role="status">Envía el mensaje que se abrió en WhatsApp para quedar en la lista. <a href="${u}" target="_blank" rel="noopener" style="text-decoration:underline">Abrir otra vez</a></p>`;pin(1)}
+function pin(k){if(!k)msg='';const e=E[S.esc],p=P[S.pq];
+ [...$('esc').children].forEach((b,i)=>{b.className=i==S.esc?'on':'';b.ariaPressed=i==S.esc});[...$('pq').children].forEach((b,i)=>{b.className=i==S.pq?'on':'';b.ariaPressed=i==S.pq});
+ document.querySelectorAll('.op').forEach(o=>o.querySelectorAll('button').forEach(b=>{const v=S[o.dataset.k]==b.textContent;b.className=v?'on':'';b.ariaPressed=v}));
+ $('ret').style.backgroundImage=`url(/agente/img/${e[0]}.webp)`;$('fn').textContent=$('nom').value.trim()||'Kusi';
+ const l=(a,b)=>`<div class="li"><span>${a}</span>${b}</div>`;
+ $('fd').innerHTML=l('Escuela',e[1]+' · '+e[2])+l('Sexo',S.sexo)+l('Ayuda en',S.tarea)+l('Forma de ser',S.caracter)+`<div class="li to">${p[1]}<b>Precio por anunciar</b></div><button class="cta" onclick="enviar()">Avisarme por WhatsApp</button>`+msg}
+pin();
+</script></body></html>
