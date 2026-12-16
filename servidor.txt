@@ -1,0 +1,3 @@
+# Aviso de mudanza para el launcher de Apus Online. Solo se lee si el servidor del juego no responde.
+# Para mudar a los jugadores, agrega abajo una linea asi (sin #):
+# SERVIDOR http://IP-NUEVA/apus/
