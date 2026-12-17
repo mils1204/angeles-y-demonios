@@ -9,18 +9,24 @@ input,button,select{font:inherit;padding:8px 10px;border-radius:6px;border:1px s
 button{cursor:pointer;background:#c4741e;color:#200;font-weight:700;border:0}button.no{background:#5a2020;color:#fdd}
 .p{display:grid;grid-template-columns:120px 1fr;gap:12px;background:#22090b;border:1px solid #4a2410;border-radius:10px;padding:12px;margin:10px 0}
 .p img{width:120px;border-radius:6px;cursor:zoom-in}.p b{color:#ffd76a}.est{font-weight:700}
+.sv{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#22090b;border:1px solid #4a2410;border-radius:10px;padding:10px 12px;margin:0 0 8px}.sv b{color:#ffd76a;min-width:70px}.sv input{flex:1;min-width:180px}.sv .e{min-width:110px;font-weight:700}
 .pendiente{color:#ffcf6a}.aprobado{color:#7ad38d}.rechazado{color:#ff7a7a}.av{color:#a89880;font-size:12px}
 #zoom{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center}#zoom img{max-width:95vw;max-height:95vh}
 </style></head><body>
 <header><h1>Recargas · Apus Online</h1><input id="k" type="password" placeholder="Clave admin"><button onclick="cargar()">Entrar</button>
 <select id="f" onchange="pintar()"><option value="pendiente">Pendientes</option><option value="">Todos</option></select><span id="info" class="av"></span></header>
-<main id="lista"><p class="av">Escribe la clave de admin.</p></main>
+<main><div id="servs"></div><div id="lista"><p class="av">Escribe la clave de admin.</p></div></main>
 <div id="zoom" onclick="this.style.display='none'"><img></div>
 <script>
 let P=[],fotos={};k.value=sessionStorage.k||'';
 const H=()=>({'X-Clave':k.value,'Content-Type':'application/json'});
 async function cargar(){sessionStorage.k=k.value;const r=await fetch('/api/admin/pedidos',{method:'POST',headers:H(),body:'{}'});const j=await r.json();
- if(!j.ok){lista.innerHTML='<p class="rechazado">'+(j.msg||'Error')+'</p>';return}P=j.pedidos;info.textContent=j.cuentas+' cuentas creadas en la web';pintar()}
+ if(!j.ok){lista.innerHTML='<p class="rechazado">'+(j.msg||'Error')+'</p>';return}P=j.pedidos;info.textContent=j.cuentas+' cuentas creadas en la web';pintar();servicio()}
+const SUG={casino:'',trading:'https://criptobin-production.up.railway.app'};
+async function servicio(s,abierto){
+ if(abierto&&!confirm('¿Abrir '+s+' a todos los jugadores?'))return;
+ const r=await fetch('/api/admin/servicios',{method:'POST',headers:H(),body:JSON.stringify(s?{servicio:s,abierto,url:document.getElementById('url-'+s).value}:{})});const j=await r.json();if(!j.ok)return alert(j.msg);
+ servs.innerHTML=Object.entries(j.servicios).map(([n,x])=>`<div class="sv"><b>${n=='casino'?'Casino':'Trading'}</b><span class="e ${x.abierto?'aprobado':'pendiente'}">${x.abierto?'ABIERTO':'Próximamente'}</span><input id="url-${n}" placeholder="Dirección de la página (https://...)" value="${esc(x.url||SUG[n])}"><button class="${x.abierto?'no':''}" onclick="servicio('${n}',${!x.abierto})">${x.abierto?'Cerrar':'Abrir a todos'}</button></div>`).join('')}
 async function foto(n){if(fotos[n])return fotos[n];const r=await fetch('/api/admin/foto/'+n,{headers:H()});return fotos[n]=URL.createObjectURL(await r.blob())}
 function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 async function pintar(){const L=P.filter(p=>!f.value||p.estado==f.value);

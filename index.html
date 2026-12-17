@@ -282,6 +282,13 @@ footer{padding:40px 20px 26px}.fcols{display:flex;justify-content:center;gap:34p
  <div class="secta"><img id="sImg" alt=""><div><div class="rol" id="sRol"></div><h3 id="sNom"></h3><p id="sTxt"></p><a class="ok" href="#descargar" style="display:inline-block;padding:10px 26px;background:linear-gradient(#ffcf6a,#c4741e);color:#2a0800;font-weight:700;text-decoration:none">Jugar ahora</a></div></div>
  <div class="data"><a href="#datos/gemas">Gemas<small>Valores nv1–9</small></a><a href="#datos/fusion">Fusión<small>Probabilidades y costos</small></a><a href="#datos/mejora">Mejora<small>+1 a +99</small></a><a href="#datos/economia">Economía<small>Reglas del servidor</small></a></div>
 </div></section>
+<section class="sec" id="extras"><div class="wrap">
+ <div class="head"><b>Casino y Trading</b><small>MUY PRONTO EN APUS ONLINE</small></div>
+ <div class="g2">
+  <div class="card"><div class="ic">🎰</div><h4>Casino AURUS</h4><p>Juegos con los lingotes de tu personaje.</p><a class="gbtn serv" data-s="casino" style="margin-top:12px">PRÓXIMAMENTE</a></div>
+  <div class="card"><div class="ic">📈</div><h4>Trading</h4><p>El mercado de lingotes de Apus Online.</p><a class="gbtn serv" data-s="trading" style="margin-top:12px">PRÓXIMAMENTE</a></div>
+ </div>
+</div></section>
 <section class="sec" id="guia"><div class="wrap">
  <div class="head"><b>Guía del juego</b><small>CENTRO DE DATOS</small></div>
  <div class="guia">
@@ -420,7 +427,7 @@ footer{padding:40px 20px 26px}.fcols{display:flex;justify-content:center;gap:34p
 
  <div class="pg" id="t-cuenta">
   <div class="pt"><b>Mi cuenta</b><small>REGISTRO · CONTRASEÑA · SOPORTE</small></div>
-  <div class="ptabs" id="ctabs"><a data-c="c-reg">Crear cuenta</a><a data-c="c-rec">Olvidé mi contraseña</a><a data-c="c-sop">Soporte</a></div>
+  <div class="ptabs" id="ctabs"><a data-c="c-reg">Crear cuenta</a><a data-c="c-rec">Olvidé mi contraseña</a><a data-c="c-can">Canjear código</a><a data-c="c-sop">Soporte</a></div>
   <div class="cpg" id="c-reg"><div class="frm" style="max-width:460px;margin:auto"><h3>Crear cuenta</h3>
    <label>Usuario (4 a 16 letras minúsculas o números)</label><input id="gU" maxlength="16" autocomplete="username" oninput="this.value=this.value.toLowerCase().replace(/[^a-z0-9]/g,'')">
    <label>Contraseña (5 a 16 letras o números)</label><input id="gC" type="password" maxlength="16" autocomplete="new-password">
@@ -437,6 +444,13 @@ footer{padding:40px 20px 26px}.fcols{display:flex;justify-content:center;gap:34p
     <button class="gbtn" onclick="cambiarClave()">CAMBIAR CONTRASEÑA</button></div>
    <div class="msg" id="kMsg"></div>
    <p class="av">¿No te llega el correo? <a class="wsp" target="_blank">Escríbenos por WhatsApp</a></p></div></div>
+  <div class="cpg" id="c-can"><div class="frm" style="max-width:460px;margin:auto"><h3>Canjear código</h3>
+   <form onsubmit="event.preventDefault();canjear()">
+   <label for="jU">Usuario</label><input id="jU" maxlength="32" autocomplete="username" autocapitalize="none" required>
+   <label for="jC">Contraseña del juego</label><input id="jC" type="password" maxlength="32" autocomplete="current-password" required>
+   <label for="jK">Código de regalo</label><input id="jK" maxlength="24" autocomplete="off" autocapitalize="characters" oninput="this.value=this.value.toUpperCase()" required>
+   <button class="gbtn" id="jBtn">CANJEAR</button></form><div class="msg" id="jMsg" role="status"></div>
+   <p class="av">Cada código vale una vez por cuenta. El premio llega dentro del juego.</p></div></div>
   <div class="cpg" id="c-sop"><div class="g3">
    <div class="card"><div class="ic">🔑</div><h4>Cambiar mis datos</h4><p>¿Olvidaste tu contraseña? Usa la pestaña "Olvidé mi contraseña".</p></div>
    <div class="card"><div class="ic">🛡</div><h4>Seguridad</h4><p>Nunca compartas tu contraseña. El equipo jamás te la pedirá.</p></div>
@@ -507,18 +521,24 @@ function galT(i){galg.innerHTML=GAL[i];gtabs.querySelectorAll('a').forEach((a,j)
 
 
 // ===== API APUS (registro / recuperar / recarga) =====
+// La copia de Railway no tiene servidor: registro, recarga y descarga se abren en el servidor del juego (si se muda, cambiar SRV)
+const SRV='http://85.208.159.69/';
+function alServidor(){if(/\.(railway\.app|github\.io)$/.test(location.hostname)&&/^#(pre|jugar|canje|recuperar|descargar|cuenta|recarga)(\/|$)/.test(location.hash)){location.replace(SRV+location.hash);return true}}
+alServidor();
 const API='/api';const mil=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');let CFGW={paquetes:[{soles:10,lingotes:3000},{soles:20,lingotes:6000},{soles:50,lingotes:15750,extra:'+5%'},{soles:100,lingotes:33000,extra:'+10%'}],whatsapp:'51900212161'},PAQ=null,MET='yape';const USD={10:3,20:6,50:15,100:30},usd=p=>p.usd||USD[p.soles];
 function montoTxt(){const p=CFGW.paquetes.find(x=>String(x.soles)==String(PAQ));rMonto.textContent=p?'S/ '+p.soles:'elige un monto';rMontoT.textContent=p?usd(p)+' USDT':'elige un monto'}
 function elegirMet(k){MET=k;document.querySelectorAll('.met').forEach(x=>x.classList.toggle('sel',x.dataset.m==k));pYape.hidden=k!='yape';pTron.hidden=k!='tron';rOpL.textContent=k=='tron'?'Hash de la transacción (TXID, 64 caracteres)':'Número de operación de Yape';rOp.inputMode=k=='tron'?'text':'numeric'}
 function m(el,ok,t){el.style.color=ok?'#7ad38d':'#ff6a6a';el.textContent=t;el.style.display='block'}
 async function post(ruta,d){try{const r=await fetch(API+ruta,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});return await r.json()}catch(e){return{ok:false,msg:'Sin conexión con el servidor. Intenta de nuevo.'}}}
 function pintarWsp(){document.querySelectorAll('a.wsp').forEach(a=>a.href='https://wa.me/'+CFGW.whatsapp+'?text='+encodeURIComponent('Hola, soy jugador de Apus Online'))}
+function pintarServ(){document.querySelectorAll('.serv').forEach(a=>{const u=(CFGW.servicios||{})[a.dataset.s]||'';a.style.opacity=u?1:.55;a.style.cursor=u?'pointer':'default';a.textContent=u?'ENTRAR':'PRÓXIMAMENTE';if(u){a.href=u;a.target='_blank';a.rel='noopener'}else a.removeAttribute('href')})}pintarServ();
 function pintarPaq(){paqs.innerHTML=CFGW.paquetes.map(p=>`<div class="card pk" data-s="${p.soles}"><div class="ic">${p.soles>=100?'👑':p.soles>=50?'💎':'💰'}</div><h4>${mil(p.lingotes)} lingotes</h4><p>S/ ${p.soles} · $${usd(p)} USDT</p>${p.extra?`<small>${p.extra} extra</small>`:''}</div>`).join('');
  paqs.querySelectorAll('.pk').forEach(c=>c.onclick=()=>{PAQ=c.dataset.s;paqs.querySelectorAll('.pk').forEach(x=>x.classList.toggle('sel',x==c));montoTxt()})}
-pintarPaq();pintarWsp();fetch(API+'/config').then(r=>r.json()).then(j=>{if(j.ok&&j.paquetes&&j.paquetes.length){CFGW=j;PAQ=null;rMonto.textContent='elige un monto';pintarPaq();pintarWsp()}}).catch(()=>{});
+pintarPaq();pintarWsp();fetch(API+'/config').then(r=>r.json()).then(j=>{if(j.ok&&j.paquetes&&j.paquetes.length){CFGW=j;PAQ=null;rMonto.textContent='elige un monto';pintarPaq();pintarWsp();pintarServ()}}).catch(()=>{});
 async function registrar(){if(gC.value!==gC2.value)return m(gMsg,0,'Las contraseñas no son iguales.');
  gBtn.disabled=true;const j=await post('/registro',{usuario:gU.value,clave:gC.value,correo:gM.value,wsp:gW.value,web:gHp.value});gBtn.disabled=false;m(gMsg,j.ok,j.msg);
  if(j.ok){gC.value=gC2.value=''}}
+async function canjear(){jBtn.disabled=true;m(jMsg,1,'Canjeando...');const j=await post('/canje',{usuario:jU.value.trim(),clave:jC.value,codigo:jK.value});jBtn.disabled=false;m(jMsg,j.ok,j.msg);if(j.ok)jK.value=''}
 async function pedirCodigo(){const j=await post('/recuperar/pedir',{correo:kM.value});m(kMsg,j.ok,j.msg);if(j.ok){kPaso1.style.display='none';kPaso2.style.display='block'}}
 async function cambiarClave(){const j=await post('/recuperar/cambiar',{correo:kM.value,codigo:kK.value,clave:kC.value});m(kMsg,j.ok,j.msg);if(j.ok)kPaso2.style.display='none'}
 function achicar(file){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,1400/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.85))};i.onerror=no;i.src=URL.createObjectURL(file)})}
@@ -539,7 +559,7 @@ function verD(d){document.querySelectorAll('.dt .page').forEach(p=>p.classList.t
 function verC(c){document.querySelectorAll('.cpg').forEach(p=>p.style.display=p.id==c?'block':'none');ctabs.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.c==c))}
 dtabs.querySelectorAll('a').forEach(a=>a.onclick=()=>{verD(a.dataset.d);history.replaceState(0,'','#datos/'+a.dataset.d)});
 ctabs.querySelectorAll('a').forEach(a=>a.onclick=()=>{verC(a.dataset.c);history.replaceState(0,'','#cuenta/'+a.dataset.c)});
-function ruta(){let [t,s]=location.hash.slice(1).split('/');if(t=='pre'){t='cuenta';s='c-reg'}if(t=='jugar'){t='descargar'}if(t=='recuperar'){t='cuenta';s='c-rec'}if(TABS.includes(t))abrirT(t,s);else if(pane.classList.contains('on'))cerrarT()}
+function ruta(){if(alServidor())return;let [t,s]=location.hash.slice(1).split('/');if(t=='pre'){t='cuenta';s='c-reg'}if(t=='jugar'){t='descargar'}if(t=='recuperar'){t='cuenta';s='c-rec'}if(t=='canje'){t='cuenta';s='c-can'}if(TABS.includes(t))abrirT(t,s);else if(pane.classList.contains('on'))cerrarT()}
 addEventListener('hashchange',ruta);addEventListener('keydown',e=>{if(e.key=='Escape')cerrarT()});
 // enlaces a secciones de la portada cierran la pestaña
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href').slice(1).split('/')[0];
